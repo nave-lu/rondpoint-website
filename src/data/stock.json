@@ -1,6 +1,507 @@
 {
   "vehicles": [
     {
+      "stableId": "r121841",
+      "source": "movingcar",
+      "sourceId": "121841",
+      "sourceUrl": "https://api.movingcar.lu/fr/annonce/?id=121841",
+      "make": "Volkswagen",
+      "model": "Golf GTI",
+      "version": "CLUBSPORT BLACK STYLE IQ.DRIVE 19\" R-LINE",
+      "condition": "used",
+      "firstRegistration": "2022-05",
+      "modelYear": 2022,
+      "mileageKm": 112000,
+      "fuel": "petrol",
+      "fuelRaw": "essence",
+      "transmission": "automatic",
+      "transmissionRaw": "automatique",
+      "powerHp": 300,
+      "powerKw": 221,
+      "displacementCc": 1984,
+      "body": "city",
+      "bodyRaw": "1",
+      "seats": 5,
+      "colorExterior": "Blanc",
+      "colorInterior": "Noir",
+      "co2Gkm": null,
+      "wltpConsumption": null,
+      "euroNorm": null,
+      "priceEur": 27850,
+      "vatRecoverable": false,
+      "options": [
+        "ABS",
+        "Accoudoir",
+        "Airbag conducteur",
+        "Airbag passager",
+        "Airbags arrières",
+        "Airbags latéraux",
+        "Alarme",
+        "Alerte de franchissement involontaire de lignes",
+        "Ambiance lumineuse d'intérieur",
+        "Android Auto",
+        "Antidémarrage",
+        "Antipatinage",
+        "Apple CarPlay",
+        "Assistant au freinage d'urgence",
+        "Assistant de démarrage en côte",
+        "Assistant de vision nocturne",
+        "Assistant feux de route",
+        "Avec carnet d'entretien",
+        "Avertisseur d'angle mort",
+        "Bluetooth",
+        "Caméra d'aide au stationnement",
+        "Capteurs d'aide au stationnement arrière",
+        "Capteurs d'aide au stationnement avant",
+        "Chargeur téléphone sans fil",
+        "Climatisation automatique - 3 zones",
+        "Commande vocale",
+        "Conduite semi-autonome",
+        "Connexion WiFi",
+        "Correcteur de trajectoire ( ESP )",
+        "Couleur métalisée",
+        "Détecteur de lumière",
+        "Détecteur de pluie",
+        "Détection des panneaux routiers",
+        "Digital Cockpit",
+        "Direction assistée",
+        "Dispositif mains libres",
+        "Écran tactile",
+        "Feux anti-brouillard",
+        "Feux de route non éblouissants",
+        "Frein de stationnement électronique",
+        "Isofix",
+        "Isofix - Siège passager",
+        "Jantes alliage / alu - 19\"",
+        "Kit de réparation de pneus",
+        "Lecteur MP3",
+        "Limiteur de vitesse",
+        "Livré avec pneus été",
+        "Livré avec pneus hiver",
+        "Ordinateur de bord",
+        "Pack sport",
+        "Palettes de changement de vitesses",
+        "Pare-brise chauffant",
+        "Phares de jour",
+        "Phares de jour LED",
+        "Phares directionnels",
+        "Phares LED",
+        "Port USB",
+        "Radio",
+        "Radio numérique (DAB)",
+        "Régulateur de vitesse",
+        "Régulateur de vitesse adaptatif",
+        "Rétroviseur intérieur anti-éblouissement auto.",
+        "Rétroviseurs latéraux électriques",
+        "Rétroviseurs latéraux rabattables",
+        "Siège à réglage lombaire",
+        "Sièges chauffants",
+        "Sièges sport",
+        "Start & Stop",
+        "Streaming audio intégré",
+        "Système d'aide au stationnement automatique",
+        "Système d'appel d'urgence",
+        "Système d'avertissement de distance",
+        "Système de contrôle de la pression pneus",
+        "Système de détection de la somnolence",
+        "Système de navigation ( GPS )",
+        "Véhicule non fumeur",
+        "Verrouillage centralisé",
+        "Verrouillage centralisé avec télécommande",
+        "Verrouillage centralisé sans clé",
+        "Vitres arrière assombries",
+        "Vitres électriques",
+        "Vitres teintées",
+        "Volant chauffant",
+        "Volant en cuir",
+        "Volant multifonctions"
+      ],
+      "optionsDe": [
+        "Abgedunkelte Heckscheiben",
+        "ABS",
+        "Abstandstempomat",
+        "Abstandswarner",
+        "Alarmanlage",
+        "Ambiente-Beleuchtung",
+        "Android Auto",
+        "Anklappbare Seitenspiegel",
+        "Apple CarPlay",
+        "Armlehne",
+        "Beheizbare Frontscheibe",
+        "Beheizbares Lenkrad",
+        "Beifahrerairbag",
+        "Berganfahrassistent",
+        "Blendfreies Fernlicht",
+        "Bluetooth",
+        "Bordcomputer",
+        "Einparkhilfe hinten",
+        "Einparkhilfe Kamera",
+        "Einparkhilfe selbstlenkende Systeme",
+        "Einparkhilfe vorne",
+        "Elektrische Fensterheber",
+        "Elektrische Parkbremse",
+        "Elektrische Seitenspiegel",
+        "ESP",
+        "Fahrerairbag",
+        "Fernlichtassistent",
+        "Freisprecheinrichtung",
+        "Geschwindigkeits-begrenzungsanlage",
+        "Getönte Scheiben",
+        "Halbautonomes Fahren",
+        "Heckairbags",
+        "Induktionsladen für Smartphones",
+        "Innenspiegel autom. abblendend",
+        "Isofix",
+        "Isofix Beifahrersitz",
+        "Klimaautomatik - 3 Zonen",
+        "Kurvenlicht",
+        "LED-Scheinwerfer",
+        "LED-Tagfahrlicht",
+        "Lederlenkrad",
+        "Leichtmetallfelgen - 19\"",
+        "Lichtsensor",
+        "Lordosenstütze",
+        "Metallic",
+        "MP3",
+        "Müdigkeitswarner",
+        "Multifunktionslenkrad",
+        "Musikstreaming integriert",
+        "Nachtsicht-Assistent",
+        "Navigationssystem",
+        "Nebelscheinwerfer",
+        "Nichtraucher-Fahrzeug",
+        "Notbremsassistent",
+        "Notrufsystem",
+        "Pannenkit",
+        "Radio / Tuner",
+        "Radio DAB",
+        "Regensensor",
+        "Reifendruckkontrolle",
+        "Schaltwippen",
+        "Scheckheftgepflegt",
+        "Schlüssellose Zentralverriegelung",
+        "Seitenairbags",
+        "Servolenkung",
+        "Sitzheizung",
+        "Sommerreifen",
+        "Sportpaket",
+        "Sportsitze",
+        "Sprachsteuerung",
+        "Spurhalteassistent",
+        "Start/Stopp-Automatik",
+        "Tagfahrlicht",
+        "Tempomat",
+        "Totwinkel-Assistent",
+        "Touchscreen",
+        "Traktionskontrolle",
+        "USB",
+        "Verkehrszeichenerkennung",
+        "Volldigitales Kombiinstrument",
+        "Wegfahrsperre",
+        "Winterreifen",
+        "WLAN / Wifi Hotspot",
+        "Zentralverriegelung",
+        "Zentralverriegelung mit Fernbedienung"
+      ],
+      "optionsEn": [
+        "ABS",
+        "Adaptive cruise control",
+        "Adaptive lighting",
+        "Alarm system",
+        "Alloy wheels - 19\"",
+        "Ambient lighting",
+        "Android Auto",
+        "Apple CarPlay",
+        "Armrest",
+        "Autom. dimming interior mirror",
+        "Automatic climatisation - 3 zones",
+        "Blind spot assist",
+        "Bluetooth",
+        "Central door lock with remote control",
+        "Central locking",
+        "Cruise control",
+        "Darkned rear windows",
+        "Daytime running lights",
+        "Delivered with summer tyres",
+        "Delivered with winter tyres",
+        "Digital cockpit",
+        "Distance warning system",
+        "Driver-side Airbag",
+        "Electric heated seats",
+        "Electric Park Brake",
+        "Electric side mirrors",
+        "Electric windows",
+        "Emergency brake assist",
+        "Emergency call system",
+        "Emergency tyre repair kit",
+        "ESP",
+        "Fatigue warning system",
+        "Fog lamp",
+        "Folding side mirrors",
+        "Glare-free high beam headlights",
+        "Hands-free kit",
+        "Heated steering wheel",
+        "Heated windshield",
+        "High beam assist",
+        "Hill-start assist",
+        "Immobilizer",
+        "Induction charging for smartphones",
+        "Integrated music streaming",
+        "Isofix",
+        "Isofix - Passenger seat",
+        "Keyless central locking",
+        "Lane change assist",
+        "Leather steering wheel",
+        "LED headlights",
+        "LED running lights",
+        "Light sensor",
+        "Lumbar support",
+        "Metallic color",
+        "MP3",
+        "Multifunction steering wheel",
+        "Navigation system",
+        "Night vision assist",
+        "Non-smoker vehicle",
+        "On-board computer",
+        "Paddle shifters",
+        "Parking assist system camera",
+        "Parking assist system self-steering",
+        "Parking assist system sensors front",
+        "Parking assist system sensors rear",
+        "Passenger-side airbag",
+        "Power Assisted Steering",
+        "Radio / Tuner",
+        "Radio DAB",
+        "Rain sensor",
+        "Rear Airbags",
+        "Semi-autonomous driving",
+        "Side Airbags",
+        "Speed limit control system",
+        "Sport seats",
+        "Sports package",
+        "Start-stop system",
+        "Tinted windows",
+        "Touchscreen",
+        "Traction control",
+        "Traffic sign recognition",
+        "Tyre pressure monitoring",
+        "USB",
+        "Voice control",
+        "With service history",
+        "WLAN / Wifi Hotspot"
+      ],
+      "description": [
+        {
+          "kind": "p",
+          "text": "Très belle Volkswagen Golf 8 GTI Clubsport en excellent état, parfaitement entretenue."
+        },
+        {
+          "kind": "p",
+          "text": "Véhicule alliant performance, confort et plaisir de conduite, équipé d'un moteur puissant offrant des sensations sportives tout en restant agréable au quotidien."
+        },
+        {
+          "kind": "p",
+          "text": "Équipements et points forts :"
+        },
+        {
+          "kind": "ul",
+          "items": [
+            "Jantes aluminium avec pneus été",
+            "Jantes aluminium avec pneus hiver",
+            "Véhicule en très bon état général",
+            "Prêt à rouler, aucun frais à prévoir"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Garantie 12 mois"
+        },
+        {
+          "kind": "p",
+          "text": "Financement possible sur place, rapide et simple"
+        },
+        {
+          "kind": "p",
+          "text": "Visible chez Garage UM ROND POINT"
+        },
+        {
+          "kind": "p",
+          "text": "1, rue du Viaduc"
+        },
+        {
+          "kind": "p",
+          "text": "L-9147 Erpeldange-sur-Sûre"
+        },
+        {
+          "kind": "p",
+          "text": "Téléphone : +352 81 05 41"
+        },
+        {
+          "kind": "p",
+          "text": "WhatsApp : +352 621 373 272"
+        }
+      ],
+      "photos": [
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-MvCGohHgwRUENBjQDzYy.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-YXsNoWHPjgqMuelxOhiv.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-kJApKOzfViuZNDralCwx.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-ERhBrZkMitVJLUdobyTp.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-ESHKgUNYOhWkZLVexvdI.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-UmAFSBoLGgryiCdXDeQE.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-hNleXIiWZFSvsdcywPGC.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-IcyLEtRmjSxQNGwzJaCb.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-fmZygHBjOtsWEDvzSrXc.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-PiFTzvqBhKYXEcOaGrJg.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-uGCreRdktEZyVLQAbwoX.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-wRZvhOXrDKFgxbeJTHuP.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-KAvQOuzDSTItkWgEqoVw.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-GcwUErvizZmVQhuCMDgK.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-VTzhPWvDnxUAeEZQFotb.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-xtjZhlGsXoINCzTRmqkU.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-tuncrFfBAKZGJbPXmxqS.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-dcurgQJqvUOYiDEeGHlP.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-NZRwCKSiDcAjlfkxWdnJ.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-auKOxVzlRADZXoUvdsnc.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-PSkYeLdZtENGQJafFpnq.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-sxOhSBzIVCUErDPfGtjA.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-xcMBCEDhyPLJidaZosfR.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-xckXgRKApUnmjPBuWdGo.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-pMLgfeKEDAobhFynOCWR.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-wHNtKuBAEXRLOaxgyieb.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-hYNkivtygsrHqBjfWCFa.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-oyhEGZxvcrkaIpjSRlqb.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-QekMNrfqiBUPpFXxoguA.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/121841-ViSgtyaxCZeDuJwlEYnT.jpg",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "garageRef": "121841",
+      "slug": "volkswagen-golf-gti-2022-r121841",
+      "firstSeen": "2026-12-07",
+      "lastSeen": "2026-12-07",
+      "lastChanged": "2026-12-07",
+      "status": "active",
+      "unavailableSince": null
+    },
+    {
       "stableId": "r148258",
       "source": "movingcar",
       "sourceId": "148258",
@@ -408,7 +909,7 @@
       "garageRef": "148258",
       "slug": "volkswagen-golf-gti-2026-r148258",
       "firstSeen": "2026-11-21",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-21",
       "status": "active",
       "unavailableSince": null
@@ -798,7 +1299,7 @@
       "garageRef": "148242",
       "slug": "volkswagen-touran-r148242",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-20",
       "status": "active",
       "unavailableSince": null
@@ -1198,7 +1699,7 @@
       "garageRef": "148250",
       "slug": "volkswagen-touran-r148250",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-27",
       "status": "active",
       "unavailableSince": null
@@ -1456,7 +1957,7 @@
       "garageRef": "119814",
       "slug": "peugeot-208-2025-r119814",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -1877,7 +2378,7 @@
       "garageRef": "139107",
       "slug": "volkswagen-golf-2026-r139107",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -2173,7 +2674,7 @@
       "garageRef": "146737",
       "slug": "audi-tts-2019-r146737",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-19",
       "status": "active",
       "unavailableSince": null
@@ -2312,7 +2813,7 @@
       "garageRef": "122845",
       "slug": "dfsk-k01-2026-r122845",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -2751,7 +3252,7 @@
       "garageRef": "132129",
       "slug": "vw-t-roc-2026-r132129",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3292,7 +3793,7 @@
       "garageRef": "139035",
       "slug": "cupra-terramar-2026-r139035",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3826,7 +4327,7 @@
       "garageRef": "139047",
       "slug": "vw-touareg-2026-r139047",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -4545,7 +5046,7 @@
       "garageRef": "141210",
       "slug": "bmw-x7-2025-r141210",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -4854,7 +5355,7 @@
       "garageRef": "141306",
       "slug": "audi-a4-2024-r141306",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -5169,7 +5670,7 @@
       "garageRef": "141314",
       "slug": "audi-a1-2026-r141314",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-06",
+      "lastSeen": "2026-12-07",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
