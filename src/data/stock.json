@@ -496,7 +496,7 @@
       "garageRef": "121841",
       "slug": "volkswagen-golf-gti-2022-r121841",
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-12-07",
       "status": "active",
       "unavailableSince": null
@@ -909,7 +909,7 @@
       "garageRef": "148258",
       "slug": "volkswagen-golf-gti-2026-r148258",
       "firstSeen": "2026-11-21",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-21",
       "status": "active",
       "unavailableSince": null
@@ -1299,7 +1299,7 @@
       "garageRef": "148242",
       "slug": "volkswagen-touran-r148242",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-20",
       "status": "active",
       "unavailableSince": null
@@ -1699,7 +1699,7 @@
       "garageRef": "148250",
       "slug": "volkswagen-touran-r148250",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-27",
       "status": "active",
       "unavailableSince": null
@@ -1957,7 +1957,7 @@
       "garageRef": "119814",
       "slug": "peugeot-208-2025-r119814",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -2378,7 +2378,7 @@
       "garageRef": "139107",
       "slug": "volkswagen-golf-2026-r139107",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -2674,7 +2674,7 @@
       "garageRef": "146737",
       "slug": "audi-tts-2019-r146737",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-11-19",
       "status": "active",
       "unavailableSince": null
@@ -2813,7 +2813,7 @@
       "garageRef": "122845",
       "slug": "dfsk-k01-2026-r122845",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3252,7 +3252,7 @@
       "garageRef": "132129",
       "slug": "vw-t-roc-2026-r132129",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3793,7 +3793,7 @@
       "garageRef": "139035",
       "slug": "cupra-terramar-2026-r139035",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -4327,7 +4327,7 @@
       "garageRef": "139047",
       "slug": "vw-touareg-2026-r139047",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -4339,7 +4339,7 @@
       "sourceUrl": "https://api.movingcar.lu/fr/annonce/?id=141210",
       "make": "BMW",
       "model": "X7 M60",
-      "version": "M60i FULL SKY LOUNGE, B&W, 23\" PPF, KRISTALL ICONIC GLOW",
+      "version": "M60i FULL SKY LOUNGE, B&W, 23\" ETE 22\" HIVER,PPF, KRISTALL ICONIC GLOW",
       "condition": "used",
       "firstRegistration": "2025-06",
       "modelYear": 2025,
@@ -4421,6 +4421,7 @@
         "Lecteur MP3",
         "Limiteur de vitesse",
         "Livré avec pneus été",
+        "Livré avec pneus hiver",
         "Ordinateur de bord",
         "Pack hiver",
         "Pack sport",
@@ -4589,6 +4590,7 @@
         "Wegfahrsperre",
         "Windschutz",
         "Winterpaket",
+        "Winterreifen",
         "WLAN / Wifi Hotspot",
         "Zentralverriegelung",
         "Zentralverriegelung mit Fernbedienung"
@@ -4618,6 +4620,7 @@
         "Darkned rear windows",
         "Daytime running lights",
         "Delivered with summer tyres",
+        "Delivered with winter tyres",
         "Digital cockpit",
         "Distance warning system",
         "Driver-side Airbag",
@@ -4712,7 +4715,7 @@
       "description": [
         {
           "kind": "p",
-          "text": "BMW X7 M60i xDrive – 530 ch – Full PPF – État exceptionnel"
+          "text": "BMW X7 M60i xDrive – 530 ch – Full PPF – État exceptionnel JANTES ALU ETE 23POUCES ET JANTES ALU HIVER 22POUCES"
         },
         {
           "kind": "p",
@@ -5046,8 +5049,8 @@
       "garageRef": "141210",
       "slug": "bmw-x7-2025-r141210",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
-      "lastChanged": "2026-11-07",
+      "lastSeen": "2026-12-09",
+      "lastChanged": "2026-12-09",
       "status": "active",
       "unavailableSince": null
     },
@@ -5355,7 +5358,7 @@
       "garageRef": "141306",
       "slug": "audi-a4-2024-r141306",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -5670,7 +5673,7 @@
       "garageRef": "141314",
       "slug": "audi-a1-2026-r141314",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
