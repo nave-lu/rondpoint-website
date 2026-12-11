@@ -1,6 +1,448 @@
 {
   "vehicles": [
     {
+      "stableId": "r150741",
+      "source": "movingcar",
+      "sourceId": "150741",
+      "sourceUrl": "https://api.movingcar.lu/fr/annonce/?id=150741",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "version": "2.0 CRDi 185 PS 4WD Automatik | Pano | 360° | Leder belüftet | KRELL",
+      "condition": "used",
+      "firstRegistration": "2020-03",
+      "modelYear": null,
+      "mileageKm": 100760,
+      "fuel": "hybrid",
+      "fuelRaw": "hybride-diesel",
+      "transmission": "automatic",
+      "transmissionRaw": "automatique",
+      "powerHp": 185,
+      "powerKw": 136,
+      "displacementCc": 1995,
+      "body": "suv",
+      "bodyRaw": "7",
+      "seats": 5,
+      "colorExterior": "Gris",
+      "colorInterior": "Rouge",
+      "co2Gkm": null,
+      "wltpConsumption": null,
+      "euroNorm": "Euro 6c",
+      "priceEur": 16900,
+      "vatRecoverable": false,
+      "options": [
+        "4 roues motrices ( 4x4 )",
+        "ABS",
+        "Accoudoir",
+        "Airbag conducteur",
+        "Airbag passager",
+        "Airbags latéraux",
+        "Alarme",
+        "Alerte de franchissement involontaire de lignes",
+        "Android Auto",
+        "Antidémarrage",
+        "Antipatinage",
+        "Apple CarPlay",
+        "Assistant au freinage d'urgence",
+        "Assistant de démarrage en côte",
+        "Assistant feux de route",
+        "Attache remorque - Amovible",
+        "Avec carnet d'entretien",
+        "Avertisseur d'angle mort",
+        "Bluetooth",
+        "Caméra 360°",
+        "Caméra d'aide au stationnement",
+        "Chargeur téléphone sans fil",
+        "Climatisation automatique - 2 zones",
+        "Commande vocale",
+        "Correcteur de trajectoire ( ESP )",
+        "Détecteur de lumière",
+        "Détecteur de pluie",
+        "Détection des panneaux routiers",
+        "Direction assistée",
+        "Dispositif mains libres",
+        "Écran tactile",
+        "Feux anti-brouillard",
+        "Frein de stationnement électronique",
+        "Hayon arrière électrique",
+        "Isofix",
+        "Isofix - Siège passager",
+        "Jantes alliage / alu - 19\"",
+        "Kit de réparation de pneus",
+        "Livré avec pneus été",
+        "Livré avec pneus toutes saisons",
+        "Ordinateur de bord",
+        "Phares de jour",
+        "Phares de jour LED",
+        "Phares directionnels",
+        "Phares LED",
+        "Port USB",
+        "Porte-bagages",
+        "Radio",
+        "Radio numérique (DAB)",
+        "Régulateur de vitesse",
+        "Régulateur de vitesse adaptatif",
+        "Rétroviseur intérieur anti-éblouissement auto.",
+        "Rétroviseurs latéraux électriques",
+        "Rétroviseurs latéraux rabattables",
+        "Séparateur de coffre",
+        "Siège à réglage lombaire",
+        "Sièges arrières 1/3 - 2/3",
+        "Sièges chauffants",
+        "Sièges chauffants à l'arrière",
+        "Sièges électriques",
+        "Sièges ventilés",
+        "Soundsystem",
+        "Start & Stop",
+        "Système de contrôle de la pression pneus",
+        "Système de détection de la somnolence",
+        "Système de navigation ( GPS )",
+        "Système de nettoyage des phares",
+        "Toit ouvrant",
+        "Toit panoramique",
+        "Véhicule non fumeur",
+        "Verrouillage centralisé",
+        "Verrouillage centralisé avec télécommande",
+        "Verrouillage centralisé sans clé",
+        "Vitres arrière assombries",
+        "Vitres électriques",
+        "Vitres teintées",
+        "Volant chauffant",
+        "Volant en cuir",
+        "Volant multifonctions"
+      ],
+      "optionsDe": [
+        "360° Kamera",
+        "Abgedunkelte Heckscheiben",
+        "ABS",
+        "Abstandstempomat",
+        "Alarmanlage",
+        "Allradantrieb",
+        "Allwetterreifen",
+        "Android Auto",
+        "Anhängerkupplung - Abnehmbar",
+        "Anklappbare Seitenspiegel",
+        "Apple CarPlay",
+        "Armlehne",
+        "Beheizbares Lenkrad",
+        "Beifahrerairbag",
+        "Berganfahrassistent",
+        "Bluetooth",
+        "Bordcomputer",
+        "Dachreling",
+        "Einparkhilfe Kamera",
+        "Elektrische Fensterheber",
+        "Elektrische Heckklappe",
+        "Elektrische Parkbremse",
+        "Elektrische Seitenspiegel",
+        "Elektrische Sitzeinstellung",
+        "ESP",
+        "Fahrerairbag",
+        "Fernlichtassistent",
+        "Freisprecheinrichtung",
+        "Gepäckraumabtrennung",
+        "Getönte Scheiben",
+        "Induktionsladen für Smartphones",
+        "Innenspiegel autom. abblendend",
+        "Isofix",
+        "Isofix Beifahrersitz",
+        "Klimaautomatik - 2 Zonen",
+        "Kurvenlicht",
+        "LED-Scheinwerfer",
+        "LED-Tagfahrlicht",
+        "Lederlenkrad",
+        "Leichtmetallfelgen - 19\"",
+        "Lichtsensor",
+        "Lordosenstütze",
+        "Müdigkeitswarner",
+        "Multifunktionslenkrad",
+        "Navigationssystem",
+        "Nebelscheinwerfer",
+        "Nichtraucher-Fahrzeug",
+        "Notbremsassistent",
+        "Pannenkit",
+        "Panorama-Dach",
+        "Radio / Tuner",
+        "Radio DAB",
+        "Regensensor",
+        "Reifendruckkontrolle",
+        "Scheckheftgepflegt",
+        "Scheinwerferreinigung",
+        "Schiebedach",
+        "Schlüssellose Zentralverriegelung",
+        "Seitenairbags",
+        "Servolenkung",
+        "Sitzbelüftung",
+        "Sitzheizung",
+        "Sitzheizung hinten",
+        "Sommerreifen",
+        "Soundsystem",
+        "Sprachsteuerung",
+        "Spurhalteassistent",
+        "Start/Stopp-Automatik",
+        "Tagfahrlicht",
+        "Tempomat",
+        "Totwinkel-Assistent",
+        "Touchscreen",
+        "Traktionskontrolle",
+        "Umklappbare Rücksitze",
+        "USB",
+        "Verkehrszeichenerkennung",
+        "Wegfahrsperre",
+        "Zentralverriegelung",
+        "Zentralverriegelung mit Fernbedienung"
+      ],
+      "optionsEn": [
+        "360° camera",
+        "ABS",
+        "Adaptive cruise control",
+        "Adaptive lighting",
+        "Alarm system",
+        "Alloy wheels - 19\"",
+        "Android Auto",
+        "Apple CarPlay",
+        "Armrest",
+        "Autom. dimming interior mirror",
+        "Automatic climatisation - 2 zones",
+        "Blind spot assist",
+        "Bluetooth",
+        "Cargo barrier",
+        "Central door lock with remote control",
+        "Central locking",
+        "Cruise control",
+        "Darkned rear windows",
+        "Daytime running lights",
+        "Delivered with all season tyres",
+        "Delivered with summer tyres",
+        "Driver-side Airbag",
+        "Electric heated rear seats",
+        "Electric heated seats",
+        "Electric Park Brake",
+        "Electric seat adjustment",
+        "Electric side mirrors",
+        "Electric tailgate",
+        "Electric windows",
+        "Emergency brake assist",
+        "Emergency tyre repair kit",
+        "ESP",
+        "Fatigue warning system",
+        "Fog lamp",
+        "Folding rear seats",
+        "Folding side mirrors",
+        "Four wheel drive ( 4x4 )",
+        "Hands-free kit",
+        "Headlight washer system",
+        "Heated steering wheel",
+        "High beam assist",
+        "Hill-start assist",
+        "Immobilizer",
+        "Induction charging for smartphones",
+        "Isofix",
+        "Isofix - Passenger seat",
+        "Keyless central locking",
+        "Lane change assist",
+        "Leather steering wheel",
+        "LED headlights",
+        "LED running lights",
+        "Light sensor",
+        "Lumbar support",
+        "Multifunction steering wheel",
+        "Navigation system",
+        "Non-smoker vehicle",
+        "On-board computer",
+        "Panoramic roof",
+        "Parking assist system camera",
+        "Passenger-side airbag",
+        "Power Assisted Steering",
+        "Radio / Tuner",
+        "Radio DAB",
+        "Rain sensor",
+        "Roof rack",
+        "Seat ventilation",
+        "Side Airbags",
+        "Soundsystem",
+        "Start-stop system",
+        "Sunroof",
+        "Tinted windows",
+        "Touchscreen",
+        "Traction control",
+        "Traffic sign recognition",
+        "Trailer hitch - Detachable",
+        "Tyre pressure monitoring",
+        "USB",
+        "Voice control",
+        "With service history"
+      ],
+      "description": [
+        {
+          "kind": "p",
+          "text": "HYUNDAI TUCSON 2.0 CRDi 185 CH 4x4 AUTO – TOIT PANO – CAMÉRA 360° – CUIR VENTILÉ – KRELL"
+        },
+        {
+          "kind": "p",
+          "text": "Hyundai Tucson de2020, affichant100 800 km. Moteur diesel 2.0 CRDi de185 ch avec hybridation légère 48 V, boîte automatique à 8 rapports et transmission intégrale. ColorisGris Micron, intérieur cuir noir."
+        },
+        {
+          "kind": "p",
+          "text": "Équipements principaux"
+        },
+        {
+          "kind": "ul",
+          "items": [
+            "Toit panoramique ouvrant électrique et caméra 360°",
+            "Sièges avant électriques, chauffants et ventilés",
+            "Sièges arrière chauffants et volant chauffant",
+            "Système audio KRELL, navigation GPS, radio DAB et Bluetooth",
+            "Régulateur de vitesse adaptatif, aide au maintien dans la voie et surveillance des angles morts",
+            "Phares LED, climatisation automatique bi-zone et hayon électrique",
+            "Accès et démarrage sans clé, jantes alliage 19″ et vitres arrière surteintées"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Crédit sur place — Nous préparons votre dossier de financement directement au garage, sous réserve d'acceptation par l'organisme prêteur."
+        },
+        {
+          "kind": "p",
+          "text": "Reprise possible de votre véhicule actuel."
+        },
+        {
+          "kind": "p",
+          "text": "Visite et essai sur rendez-vous."
+        },
+        {
+          "kind": "p",
+          "text": "Garage Um Rond Point S.à r.l."
+        },
+        {
+          "kind": "p",
+          "text": "1, rue du Viaduc · L-9147 Erpeldange-sur-Sûre"
+        },
+        {
+          "kind": "p",
+          "text": "+352 81 05 41 ·info@rondpoint.lu"
+        }
+      ],
+      "photos": [
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-scjEhvQbVDCWXTaPGqML.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-qmMVYWdKsHyAZnperzXl.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-ekpnFBfDgZvLqHWIdUwO.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-BxKvOjlzgNkPTqFsZUIW.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-mfkydBhYCGIjErQcoZls.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-aMkLiZozmYnOrwStQIbP.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-IMhnxouUpWgzTZDVvdOE.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-YhANefzDQLEFlCdjmSIu.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-tgxwTBnVfqseAjuRNmUF.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-bPSUIgBjOVNrkopvmqeH.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-DOmSivyubkLcPEVqRflF.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-OBUgsRDmrTbFxeAYLPWZ.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-yYEZMhQSgoxvzrPNOGkb.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-KbeOumRLoDlHpXcTSvUy.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-CWOEiQYSMdsyUHhnxbjR.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-eIpwWNbhTMYAnmQJiGFr.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-ArPuvmobHcBtMaFlROje.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-hayBAPSjgIlQCLbXmdrk.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-sQgIYeunHFdyRBThNWjp.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-DKxneadUjkwiHLSAZVXC.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-YJwHuqTBWSKFmfzZpDxM.jpg",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/150741-HpnEJyvCgYmtAGrSwPkW.jpg",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "garageRef": "150741",
+      "slug": "hyundai-tucson-2020-r150741",
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "lastChanged": "2026-12-11",
+      "status": "active",
+      "unavailableSince": null
+    },
+    {
       "stableId": "r121841",
       "source": "movingcar",
       "sourceId": "121841",
@@ -496,7 +938,7 @@
       "garageRef": "121841",
       "slug": "volkswagen-golf-gti-2022-r121841",
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-12-07",
       "status": "active",
       "unavailableSince": null
@@ -909,7 +1351,7 @@
       "garageRef": "148258",
       "slug": "volkswagen-golf-gti-2026-r148258",
       "firstSeen": "2026-11-21",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-11-21",
       "status": "active",
       "unavailableSince": null
@@ -1299,7 +1741,7 @@
       "garageRef": "148242",
       "slug": "volkswagen-touran-r148242",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-11-20",
       "status": "active",
       "unavailableSince": null
@@ -1699,7 +2141,7 @@
       "garageRef": "148250",
       "slug": "volkswagen-touran-r148250",
       "firstSeen": "2026-11-20",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-11-27",
       "status": "active",
       "unavailableSince": null
@@ -1957,7 +2399,7 @@
       "garageRef": "119814",
       "slug": "peugeot-208-2025-r119814",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -2378,7 +2820,7 @@
       "garageRef": "139107",
       "slug": "volkswagen-golf-2026-r139107",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-11-07",
       "status": "active",
       "unavailableSince": null
@@ -2628,7 +3070,60 @@
         "USB",
         "Voice control"
       ],
-      "description": [],
+      "description": [
+        {
+          "kind": "p",
+          "text": "AUDI TTS COUPÉ | 2.0 TFSI QUATTRO | BOÎTE AUTOMATIQUE"
+        },
+        {
+          "kind": "p",
+          "text": "Essence · Boîte automatique avec palettes au volant · Transmission intégrale quattro"
+        },
+        {
+          "kind": "p",
+          "text": "Bleu · 10/2019 · 114 500 km · Garantie 12 mois"
+        },
+        {
+          "kind": "p",
+          "text": "Équipements principaux"
+        },
+        {
+          "kind": "ul",
+          "items": [
+            "Audi Virtual Cockpit et sièges sport avec réglage lombaire",
+            "Caméra de recul et radars de stationnement avant et arrière",
+            "Phares LED, feux de jour LED et feux antibrouillard",
+            "Régulateur adaptatif ACC, alerte de franchissement de ligne et surveillance des angles morts",
+            "Climatisation automatique et rétroviseurs électriques rabattables",
+            "Apple CarPlay, Android Auto, Bluetooth, radio DAB et port USB",
+            "Jantes alliage, pneus été et hiver inclus"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Financement sur place · Reprise possible"
+        },
+        {
+          "kind": "p",
+          "text": "Demandez votre simulation."
+        },
+        {
+          "kind": "p",
+          "text": "Financement sous réserve d'acceptation du dossier."
+        },
+        {
+          "kind": "p",
+          "text": "Garage Um Rond Point"
+        },
+        {
+          "kind": "p",
+          "text": "1, rue du Viaduc · L-9147 Erpeldange-sur-Sûre"
+        },
+        {
+          "kind": "p",
+          "text": "Tél. +352 81 05 41 · WhatsApp +352 621 373 272"
+        }
+      ],
       "photos": [
         {
           "url": "https://webfiles.movingcar.lu/annonces/1600x1200/146737-BiFnteZNuaPzLUEjHwqg.jpg",
@@ -2674,8 +3169,8 @@
       "garageRef": "146737",
       "slug": "audi-tts-2019-r146737",
       "firstSeen": "2026-11-07",
-      "lastSeen": "2026-12-10",
-      "lastChanged": "2026-11-19",
+      "lastSeen": "2026-12-11",
+      "lastChanged": "2026-12-11",
       "status": "active",
       "unavailableSince": null
     },
@@ -2813,7 +3308,7 @@
       "garageRef": "122845",
       "slug": "dfsk-k01-2026-r122845",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3252,7 +3747,7 @@
       "garageRef": "132129",
       "slug": "vw-t-roc-2026-r132129",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -3793,7 +4288,7 @@
       "garageRef": "139035",
       "slug": "cupra-terramar-2026-r139035",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -4327,7 +4822,7 @@
       "garageRef": "139047",
       "slug": "vw-touareg-2026-r139047",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -5049,7 +5544,7 @@
       "garageRef": "141210",
       "slug": "bmw-x7-2025-r141210",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-12-09",
       "status": "active",
       "unavailableSince": null
@@ -5358,7 +5853,7 @@
       "garageRef": "141306",
       "slug": "audi-a4-2024-r141306",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
@@ -5673,113 +6168,10 @@
       "garageRef": "141314",
       "slug": "audi-a1-2026-r141314",
       "firstSeen": "2026-09-28",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "lastChanged": "2026-10-13",
       "status": "active",
       "unavailableSince": null
-    },
-    {
-      "stableId": "r141522",
-      "source": "movingcar",
-      "sourceId": "141522",
-      "sourceUrl": "https://api.movingcar.lu/fr/annonce/?id=141522",
-      "make": "Austin-Healey",
-      "model": "3000",
-      "version": "MK III",
-      "condition": "used",
-      "firstRegistration": "1966-01",
-      "modelYear": null,
-      "mileageKm": 82264,
-      "fuel": "petrol",
-      "fuelRaw": "essence",
-      "transmission": "manual",
-      "transmissionRaw": "manuelle",
-      "powerHp": 150,
-      "powerKw": 110,
-      "displacementCc": 2912,
-      "body": "convertible",
-      "bodyRaw": "4",
-      "seats": 4,
-      "colorExterior": "Rouge",
-      "colorInterior": "Noir",
-      "co2Gkm": null,
-      "wltpConsumption": null,
-      "euroNorm": null,
-      "priceEur": 34900,
-      "vatRecoverable": false,
-      "options": [
-        "Livré avec pneus été",
-        "Pas de climatisation",
-        "Radio",
-        "Toit ouvrant"
-      ],
-      "optionsDe": [
-        "Keine Klimaanlage",
-        "Radio / Tuner",
-        "Schiebedach",
-        "Sommerreifen"
-      ],
-      "optionsEn": [
-        "Delivered with summer tyres",
-        "No climatisation",
-        "Radio / Tuner",
-        "Sunroof"
-      ],
-      "description": [],
-      "photos": [
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-zHvXZpLnxWljdRcSOhPQ.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-PUrQqMDGiLzcYTmvoXIa.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-BCTMWHVmdXsPithunjRN.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-VwNSjAlFKsBHDrLJUneW.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-OAqnXvQLYscMtxRVpSeH.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-WLADteanjRZCwhilEkKJ.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-fQyGonvmrDMkBYjwNdxL.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-lRoeIfBwtxDspjHAULqG.jpg",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "url": "https://webfiles.movingcar.lu/annonces/1600x1200/141522-tDyJKUSxsMYOZIjoCgeL.jpg",
-          "width": 1600,
-          "height": 1200
-        }
-      ],
-      "garageRef": "141522",
-      "slug": "austin-healey-3000-1966-r141522",
-      "firstSeen": "2026-09-28",
-      "lastSeen": "2026-11-26",
-      "lastChanged": "2026-11-27",
-      "status": "unavailable",
-      "unavailableSince": "2026-11-27"
     }
   ]
 }

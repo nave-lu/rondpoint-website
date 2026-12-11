@@ -1,9 +1,9 @@
 {
-  "lastSuccess": "2026-12-10T19:49:06.997Z",
-  "lastRun": "2026-12-10T19:49:06.997Z",
+  "lastSuccess": "2026-12-11T20:59:41.327Z",
+  "lastRun": "2026-12-11T20:59:41.327Z",
   "status": "ok",
   "source": "movingcar",
-  "count": 14,
+  "count": 15,
   "warnings": [
     "Neuwagen ohne WLTP-Verbrauch/CO₂: r148258 Volkswagen Golf GTI (volkswagen-golf-gti-2026-r148258) – in vehicle-overrides.json ergänzen",
     "Neuwagen ohne WLTP-Verbrauch/CO₂: r148242 Volkswagen Touran (volkswagen-touran-r148242) – in vehicle-overrides.json ergänzen",
