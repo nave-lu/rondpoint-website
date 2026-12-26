@@ -52,23 +52,26 @@ async function hmac(secret: string, data: string): Promise<Uint8Array> {
   return new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
 
-/** Sitzung: „<email base64url>.<ablauf unix>.<hmac>“ */
-export async function makeSession(secret: string, email: string, now = Date.now()): Promise<string> {
+/** Kennzeichen des aktuellen Passworts: ändert es sich, sind alle Sitzungen mit dem alten sofort ungültig */
+export const passKey = async (secret: string, passHash: string) => toB64url(await hmac(secret, `passwort|${passHash}`)).slice(0, 22);
+
+/** Sitzung: „<email base64url>.<ablauf unix>.<passKey>.<hmac>“ */
+export async function makeSession(secret: string, email: string, passHash: string, now = Date.now()): Promise<string> {
   if (!secret || secret.length < 32) throw new Error('SESSION_SECRET fehlt oder ist zu kurz (mindestens 32 Zeichen)');
-  const body = `${toB64url(enc.encode(email))}.${Math.floor(now / 1000) + SESSION_SECONDS}`;
+  const body = `${toB64url(enc.encode(email))}.${Math.floor(now / 1000) + SESSION_SECONDS}.${await passKey(secret, passHash)}`;
   return `${body}.${toB64url(await hmac(secret, body))}`;
 }
 
-/** E-Mail der gültigen Sitzung, sonst null */
-export async function readSession(secret: string, token: string | null, now = Date.now()): Promise<string | null> {
+/** E-Mail und passKey der gültigen Sitzung, sonst null; der Aufrufer vergleicht den passKey mit dem Konto */
+export async function readSession(secret: string, token: string | null, now = Date.now()): Promise<{ email: string; key: string } | null> {
   if (!token || !secret || secret.length < 32) return null;
   const parts = token.split('.');
-  if (parts.length !== 3) return null;
-  const [mail, exp, sig] = parts;
+  if (parts.length !== 4) return null;
+  const [mail, exp, key, sig] = parts;
   try {
-    if (!sameBytes(await hmac(secret, `${mail}.${exp}`), fromB64url(sig))) return null;
+    if (!sameBytes(await hmac(secret, `${mail}.${exp}.${key}`), fromB64url(sig))) return null;
     if (!(Number(exp) * 1000 > now)) return null;
-    return new TextDecoder().decode(fromB64url(mail));
+    return { email: new TextDecoder().decode(fromB64url(mail)), key };
   } catch {
     return null;
   }

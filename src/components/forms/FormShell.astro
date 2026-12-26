@@ -4,7 +4,7 @@
  * `inquiry`, funktioniert ohne JavaScript (303 auf die Danke-Seite).
  * Versteckte Felder type + lang, Honeypot, Kontaktfelder, Einwilligung (Pflicht, nicht vorangekreuzt).
  */
-import { rich, type Dict } from '@/i18n';
+import { escapeHtml, rich, type Dict } from '@/i18n';
 import { path, type Lang } from '@/i18n/config';
 import { inquiryUrl, showOpenPoints, site } from '@/lib/site';
 import Icon from '@/components/Icon.astro';
@@ -19,7 +19,8 @@ interface Props {
 const { type, lang, t, id, submit } = Astro.props;
 const action = inquiryUrl || undefined;
 const f = t.forms;
-const privacyLink = `<a class="link" href="${path(lang, 'privacy')}">${f.consentLink}</a>`;
+// rich() setzt vorbereitetes HTML unverändert ein: der im Admin-Bereich änderbare Text muss hier maskiert werden
+const privacyLink = `<a class="link" href="${path(lang, 'privacy')}">${escapeHtml(f.consentLink)}</a>`;
 ---
 <form
   class="inquiry"

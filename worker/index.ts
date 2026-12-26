@@ -20,7 +20,7 @@
  */
 import { ContentError, type EditState } from '../supabase/functions/publish/convert.ts';
 import { HttpError, makeGit } from '../supabase/functions/publish/publish.ts';
-import { clearCookie, COOKIE, getCookie, makeSession, readSession, sessionCookie, sha256Hex, verifyPassword } from './auth';
+import { clearCookie, COOKIE, getCookie, makeSession, passKey, readSession, sessionCookie, sha256Hex, verifyPassword } from './auth';
 import { handleInquiry, keepMailKeyAlive } from './inquiry';
 import { SCHEMA } from './schema';
 import { translate } from './translate';
@@ -43,11 +43,11 @@ function fromEditor(req: Request, url: URL): boolean {
 }
 
 async function sessionEmail(req: Request, env: Env): Promise<string | null> {
-  const email = await readSession(env.SESSION_SECRET, getCookie(req, COOKIE));
-  if (!email) return null;
-  // gelöschtes Konto: Sitzung sofort ungültig
-  const row = await env.DB.prepare('SELECT email FROM admins WHERE email = ?').bind(email).first();
-  return row ? email : null;
+  const s = await readSession(env.SESSION_SECRET, getCookie(req, COOKIE));
+  if (!s) return null;
+  // gelöschtes Konto oder geändertes Passwort: Sitzung sofort ungültig
+  const row = await env.DB.prepare('SELECT pass_hash FROM admins WHERE email = ?').bind(s.email).first<{ pass_hash: string }>();
+  return row && (await passKey(env.SESSION_SECRET, row.pass_hash)) === s.key ? s.email : null;
 }
 
 async function login(req: Request, env: Env): Promise<Response> {
@@ -59,22 +59,30 @@ async function login(req: Request, env: Env): Promise<Response> {
   const now = Math.floor(Date.now() / 1000);
   const ipKey = `i:${(await sha256Hex(`${env.SESSION_SECRET}|${req.headers.get('cf-connecting-ip') ?? ''}`)).slice(0, 32)}`;
   const mailKey = `e:${email}`;
-  const count = async (key: string) =>
-    (await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE key = ? AND ts > ?').bind(key, now - WINDOW).first<{ n: number }>())?.n ?? 0;
-  if ((await count(mailKey)) >= MAX_PER_EMAIL || (await count(ipKey)) >= MAX_PER_IP) {
+  // Versuch zählen, bevor das Passwort geprüft wird, und zwar in einem Schritt mit der Grenze:
+  // sonst kämen viele gleichzeitige Versuche an der Sperre vorbei
+  const reserve = async (key: string, max: number) =>
+    (await env.DB.prepare('INSERT INTO login_attempts (key, ts) SELECT ?, ? WHERE (SELECT COUNT(*) FROM login_attempts WHERE key = ? AND ts > ?) < ? RETURNING id')
+      .bind(key, now, key, now - WINDOW, max)
+      .first<{ id: number }>())?.id ?? null;
+  const release = (id: number) => env.DB.prepare('DELETE FROM login_attempts WHERE id = ?').bind(id).run();
+  const ipTry = await reserve(ipKey, MAX_PER_IP);
+  const mailTry = ipTry == null ? null : await reserve(mailKey, MAX_PER_EMAIL);
+  if (ipTry == null || mailTry == null) {
+    if (ipTry != null) await release(ipTry);
     return json(429, { ok: false, error: 'Zu viele Versuche. Bitte in 15 Minuten erneut versuchen.' });
   }
 
   const row = await env.DB.prepare('SELECT pass_hash FROM admins WHERE email = ?').bind(email).first<{ pass_hash: string }>();
-  if (!(await verifyPassword(password, row?.pass_hash))) {
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO login_attempts (key, ts) VALUES (?, ?)').bind(mailKey, now),
-      env.DB.prepare('INSERT INTO login_attempts (key, ts) VALUES (?, ?)').bind(ipKey, now),
-    ]);
+  // auch bei unbekannter E-Mail rechnen (gleiche Antwortzeit)
+  if (!(await verifyPassword(password, row?.pass_hash)) || !row) {
     return json(401, { ok: false, error: 'E-Mail oder Passwort stimmt nicht.' });
   }
-  await env.DB.prepare('DELETE FROM login_attempts WHERE key = ?').bind(mailKey).run();
-  return json(200, { ok: true, email }, { 'set-cookie': sessionCookie(await makeSession(env.SESSION_SECRET, email)) });
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM login_attempts WHERE key = ?').bind(mailKey),
+    env.DB.prepare('DELETE FROM login_attempts WHERE id = ?').bind(ipTry),
+  ]);
+  return json(200, { ok: true, email }, { 'set-cookie': sessionCookie(await makeSession(env.SESSION_SECRET, email, row.pass_hash)) });
 }
 
 async function publish(req: Request, env: Env): Promise<Response> {

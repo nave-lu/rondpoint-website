@@ -18,3 +18,9 @@ requete_movingcar*
 # Cloudflare (lokal)
 .wrangler/
 .dev.vars
+
+# Unterlagen des Kunden im Projektordner (Repository ist öffentlich)
+/*.pdf
+/*.docx
+/*.xlsx
+/image*.png

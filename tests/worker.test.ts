@@ -65,11 +65,13 @@ describe('Worker: Passwort und Sitzung', () => {
   });
   it('Sitzung: gültig, verändert, abgelaufen, zu kurzer Schlüssel', async () => {
     const s = 'y'.repeat(32);
-    const t = await makeSession(s, 'a@b.lu', 0);
-    expect(await readSession(s, t, 1000)).toBe('a@b.lu');
+    const t = await makeSession(s, 'a@b.lu', 'hash', 0);
+    expect(await readSession(s, t, 1000)).toMatchObject({ email: 'a@b.lu' });
+    // passKey austauschen: Signatur passt nicht mehr
+    expect(await readSession(s, t.split('.').map((x, i) => (i === 2 ? 'A'.repeat(22) : x)).join('.'), 1000)).toBeNull();
     expect(await readSession(s, t.replace(/^[^.]+/, 'eEBiLmx1'), 1000)).toBeNull();
     expect(await readSession(s, t, 13 * 3600 * 1000)).toBeNull();
-    await expect(makeSession('kurz', 'a@b.lu')).rejects.toThrow(/SESSION_SECRET/);
+    await expect(makeSession('kurz', 'a@b.lu', 'hash')).rejects.toThrow(/SESSION_SECRET/);
   });
 });
 
@@ -103,6 +105,23 @@ describe('Worker: Anmelden', () => {
     expect(r.status).toBe(429);
     expect((await r.json()).error).toMatch(/15 Minuten/);
     expect((await login('niemand@garage.lu', 'x')).status).toBe(401);
+  });
+  it('gleichzeitige Versuche kommen nicht an der Sperre vorbei', async () => {
+    const r = await Promise.all(Array.from({ length: 12 }, () => login('chef@garage.lu', 'falsch')));
+    expect(r.filter((x) => x.status === 401)).toHaveLength(5);
+    expect(r.filter((x) => x.status === 429)).toHaveLength(7);
+  });
+  it('Anmeldung zählt nicht als Fehlversuch', async () => {
+    for (let i = 0; i < 25; i++) expect((await login('chef@garage.lu', 'richtig-langes-passwort')).status).toBe(200);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM login_attempts').get()).toEqual({ n: 0 });
+  });
+  it('Passwort geändert → alte Sitzungen sofort ungültig, neue Anmeldung geht', async () => {
+    const alt = cookieOf(await login('chef@garage.lu', 'richtig-langes-passwort'));
+    db.prepare('UPDATE admins SET pass_hash = ?').run(await hashPassword('ein-neues-passwort'));
+    expect((await (await call('/api/session', { cookie: alt })).json()).loggedIn).toBe(false);
+    expect((await call('/api/publish', { method: 'POST', cookie: alt, body: '{}' })).status).toBe(401);
+    const neu = cookieOf(await login('chef@garage.lu', 'ein-neues-passwort'));
+    expect((await (await call('/api/session', { cookie: neu })).json()).loggedIn).toBe(true);
   });
 });
 
