@@ -8,6 +8,7 @@
  *   POST /api/publish   { action: "blob" | "publish" } → wie die Supabase-Function, Commit nach GitHub
  *   POST /api/translate { text, from, to } → Übersetzung mit Workers AI (worker/translate.ts)
  *   POST /api/inquiry   Formulare (worker/inquiry.ts)
+ *   GET  /api/google-rating → { value, count } live von Google oder 204 (worker/rating.ts)
  *
  * Täglich (Cron): alte Anfragen (90 Tage), IP-Hashes und Fehlversuche (24 h) löschen.
  * Stündlich tagsüber (Cron): Bestand-Abgleich auf GitHub anstoßen (stock.ts).
@@ -23,6 +24,7 @@ import { ContentError, type EditState } from '../supabase/functions/publish/conv
 import { HttpError, makeGit } from '../supabase/functions/publish/publish.ts';
 import { clearCookie, COOKIE, getCookie, makeSession, passKey, readSession, sessionCookie, sha256Hex, verifyPassword } from './auth';
 import { handleInquiry, keepMailKeyAlive } from './inquiry';
+import { googleRating } from './rating';
 import { SCHEMA } from './schema';
 import { CLEANUP_CRON, triggerStockSync } from './stock';
 import { translate } from './translate';
@@ -111,6 +113,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const email = await sessionEmail(req, env);
     return json(200, { loggedIn: !!email, email });
   }
+  if (p === '/api/google-rating' && req.method === 'GET') return googleRating(req, env);
   if (p === '/api/inquiry' && req.method === 'POST') return handleInquiry(req, env);
   if (req.method !== 'POST') return json(405, { ok: false, error: 'Nur POST' });
   if (!fromEditor(req, url)) return json(403, { ok: false, error: 'Nicht erlaubt' });
@@ -131,6 +134,7 @@ export async function cleanup(env: Env, now = Date.now()): Promise<void> {
     env.DB.prepare("DELETE FROM inquiries WHERE created_at < datetime(?, 'unixepoch', '-90 days')").bind(s),
     env.DB.prepare('DELETE FROM inquiry_rate WHERE ts < ?').bind(s - 86_400),
     env.DB.prepare('DELETE FROM login_attempts WHERE ts < ?').bind(s - 86_400),
+    env.DB.prepare('DELETE FROM daily_usage WHERE day < ?').bind(new Date(now - 7 * 86_400_000).toISOString().slice(0, 10)),
   ]);
 }
 

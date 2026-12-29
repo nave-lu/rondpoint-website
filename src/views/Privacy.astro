@@ -27,7 +27,7 @@ const sections: [string, string[]][] = [
   [p.formsH2, [p.forms, p.legalBasis, ...(inquiryActive ? [onCloudflare ? p.storageCloudflare : p.storage, p.abuse] : [])]],
   [p.hostingH2, [onCloudflare ? p.hostingCloudflare : p.hosting]],
   ...((site as { audaris?: { active?: boolean } }).audaris?.active ? [[p.showroomH2, [p.showroom]] as [string, string[]]] : []),
-  [p.linksH2, [p.links]],
+  [p.linksH2, [p.links, ...((site as { googleRating?: { live?: boolean } }).googleRating?.live ? [p.googleRating] : [])]],
   [p.rightsH2, [p.rights]],
 ];
 ---

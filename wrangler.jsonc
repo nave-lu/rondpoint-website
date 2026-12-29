@@ -38,7 +38,9 @@
     // Formulare per Mail über Brevo (worker/inquiry.ts). Der Schlüssel MAIL_API_KEY ist ein Secret im Dashboard.
     "MAIL_PROVIDER": "brevo",
     "MAIL_FROM": "Website Um Rond Point <formulaire@rondpoint.lu>",
-    "FORM_RECIPIENT": "info@rondpoint.lu"
+    "FORM_RECIPIENT": "info@rondpoint.lu",
+    // Google-Profil der Garage (worker/rating.ts). Der Schlüssel GOOGLE_PLACES_KEY ist ein Secret im Dashboard.
+    "GOOGLE_PLACE_ID": "ChIJFU7cVOdVlUcRZcY3C-4Je5k"
   },
   "observability": { "enabled": true }
 }

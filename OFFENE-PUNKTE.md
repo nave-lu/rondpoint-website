@@ -55,6 +55,7 @@ Aus der Preisliste übernommen (½ Tag / Woche): Kipper 2700 kg (60 € / 250 �
 
 Eingebaut auf der Autos-Seite unter dem eigenen Bestand (MovingCar), als Abschnitt „Weitere Fahrzeuge auf Bestellung“:
 - **Konfiguration:** `site.json` → `audaris` (cid 2765, wid …dfa2, `active`).
+- **Ausfälle (29.12.2026):** Kommen keine Autos an, lädt der Bereich bis zu zweimal von selbst neu. Danach erscheint ein Hinweis mit Telefonnummer und „Erneut versuchen“ (`src/lib/showroom.ts`).
 - **Laden:** Das Skript von audaris lädt erst, wenn man in die Nähe scrollt. Ein Direktlink auf ein Fahrzeug (`/de/autos/#/…`) öffnet es sofort.
 - **Datenschutz:** Ein Abschnitt dazu steht in allen Sprachen in der Datenschutzerklärung. Der Showroom setzt keine Cookies; er speichert nur die Filter im Browser-Speicher.
 - **Sprache:** Den Showroom gibt es nur auf Deutsch. Auf FR, EN, PT und LB steht ein kurzer Hinweis dazu.

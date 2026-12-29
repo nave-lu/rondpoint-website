@@ -214,6 +214,7 @@ const lb: Dict = {
     jump: 'Weider Autoen op Bestellung ukucken',
     loading: 'D’Offer gëtt gelueden …',
     error: 'D’Offer kann de Moment net gelueden ginn. Rufft eis un: +352 81 05 41.',
+    retry: 'Nach eng Kéier probéieren',
     noJs: 'Fir d’Offer vun eisem Partner braucht Dir JavaScript. Rufft eis un: +352 81 05 41.',
     langNote: 'D’Offer vun eisem Partner gëtt op Däitsch ugewisen.',
   },
@@ -349,7 +350,7 @@ const lb: Dict = {
 
   reviews: {
     h2: 'Google-Bewäertungen',
-    rating: '{rating} vu 5 Stären, {n} Bewäertungen op Google',
+    rating: '{rating} vu 5 Stären, {n} Bewäertungen op Google Maps',
     link: 'All Bewäertungen op Google liesen',
     missing: '[FEHLT — 2–3 vom Kunden freigegebene Zitate aus dem Google-Profil, mit Vorname + Initiale und Monat/Jahr]',
     source: 'Google-Bewäertung',
@@ -824,6 +825,8 @@ const lb: Dict = {
     showroomH2: 'Autosoffer vun eisem Partner (audaris)',
     showroom:
       'Op der Säit „Autoen“ binden mir d’Autosoffer vun eisem Partner iwwer de Service audaris an (audaris GmbH, Traunreuter Straße 16, D-93073 Neutraubling, Däitschland). Et gëtt eréischt gelueden, wann Dir bis bei dësen Deel scrollt. Dobäi veraarbecht audaris Är IP-Adress an technesch Donnéeën, fir d’Offer ze weisen. Är Filteren späichert d’Offer am Späicher vun Ärem Browser, ouni Cookien. Wann Dir iwwer d’Offer eng Ufro schéckt, ginn Är Donnéeën un audaris an un eis. Rechtsgrondlag: eist berechtegt Interessi, Iech eng méi grouss Autosoffer ze weisen (Art. 6 Abs. 1 Buchst. f DSGVO), bei Ufroen virvertraglech Moossnamen (Art. 6 Abs. 1 Buchst. b DSGVO). Dateschutzerklärung vun audaris: audaris.de/datenschutz.',
+    googleRating:
+      'Op der Startsäit weise mir déi aktuell Bewäertung vun eisem Google-Profil. Eise Server freet se bei Google Maps of, wann Dir dee Beräich ukuckt. Donnéeën iwwer Iech, och Är IP-Adress, ginn dobäi net un Google. Fir dës Inhalter vu Google Maps gëllen d’Notzungsbedingungen (maps.google.com/help/terms_maps) an d’Dateschutzerklärung vu Google (policies.google.com/privacy).',
     linksH2: 'Linken op aner Servicer',
     links:
       'Ausser der Autosoffer vun eisem Partner (kuckt uewen) lued d’Websäit keen externen Inhalt: Schrëften, Fotoen a Plang sinn zesumme mat der Websäit gehost. D’Linken op Google Maps, WhatsApp, Facebook, Instagram, TikTok, LuxAuto an AutoScout24 ginn nëmmen op, wann Dir drop klickt. Dës Servicer veraarbechten Är Donnéeën dann no hiren eegene Reegelen. WhatsApp gehéiert zu Meta Platforms; wann Dir eis op WhatsApp schreift, veraarbecht Meta Är Nummer an Är Messagen.',

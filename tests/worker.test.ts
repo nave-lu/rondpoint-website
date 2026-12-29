@@ -241,6 +241,54 @@ describe('Worker: Formulare', () => {
   });
 });
 
+describe('Worker: Google-Bewertung live', () => {
+  const get = (site = 'same-origin') => call('/api/google-rating', { headers: { 'sec-fetch-site': site } });
+  const google = (body: unknown, status = 200) => vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify(body), { status }));
+  beforeEach(() => void Object.assign(env, { GOOGLE_PLACES_KEY: 'g-key', GOOGLE_PLACE_ID: 'ChIJtest' }));
+
+  it('fragt nur Bewertung und Anzahl ab, Schlüssel bleibt auf dem Server, nichts wird zwischengespeichert', async () => {
+    const f = google({ rating: 4.8, userRatingCount: 16 });
+    const r = await get();
+    expect(r.status).toBe(200);
+    expect(r.headers.get('cache-control')).toBe('no-store');
+    expect(await r.json()).toEqual({ value: 4.8, count: 16 });
+    expect(String(f.mock.calls[0][0])).toBe('https://places.googleapis.com/v1/places/ChIJtest');
+    expect(f.mock.calls[0][1]!.headers).toEqual({ 'X-Goog-Api-Key': 'g-key', 'X-Goog-FieldMask': 'rating,userRatingCount' });
+  });
+  it('ohne Schlüssel oder von fremden Seiten: 204, keine Abfrage', async () => {
+    const f = google({ rating: 5, userRatingCount: 1 });
+    expect((await get('cross-site')).status).toBe(204);
+    expect((await call('/api/google-rating')).status).toBe(204);
+    delete env.GOOGLE_PLACES_KEY;
+    expect((await get()).status).toBe(204);
+    expect(f).not.toHaveBeenCalled();
+  });
+  it('Kostenbremse: höchstens 30 Abfragen am Tag, am nächsten Tag geht es weiter; alte Zähler werden gelöscht', async () => {
+    const { googleRating, MAX_PER_DAY } = await import('../worker/rating.ts');
+    expect(MAX_PER_DAY * 31).toBeLessThan(1000);
+    const f = google({ rating: 4.8, userRatingCount: 16 });
+    const req = () => new Request(`${ORIGIN}/api/google-rating`, { headers: { 'sec-fetch-site': 'same-origin' } });
+    const day = new Date('2026-12-29T10:00:00Z');
+    const all = await Promise.all(Array.from({ length: MAX_PER_DAY + 5 }, () => googleRating(req(), env, day)));
+    expect(all.filter((r) => r.status === 200)).toHaveLength(MAX_PER_DAY);
+    expect(f).toHaveBeenCalledTimes(MAX_PER_DAY);
+    expect((await googleRating(req(), env, new Date('2026-12-30T00:00:01Z'))).status).toBe(200);
+    await cleanup(env, Date.parse('2027-01-20T03:30:00Z'));
+    expect(db.prepare('SELECT COUNT(*) AS n FROM daily_usage').get()).toEqual({ n: 0 });
+  });
+  it('Fehler oder unsinnige Antwort von Google: 204', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    google({ error: 'x' }, 403);
+    expect((await get()).status).toBe(204);
+    for (const bad of [{}, { rating: 0, userRatingCount: 3 }, { rating: 4.8 }, { rating: 7, userRatingCount: 3 }]) {
+      vi.mocked(globalThis.fetch).mockImplementation(async () => new Response(JSON.stringify(bad)));
+      expect((await get()).status).toBe(204);
+    }
+    vi.mocked(globalThis.fetch).mockRejectedValue(new Error('timeout'));
+    expect((await get()).status).toBe(204);
+  });
+});
+
 describe('Worker: Übersetzen (Workers AI)', () => {
   it('nur angemeldet; Platzhalter und Links müssen erhalten bleiben, sonst wird die Sprache verworfen', async () => {
     const body = JSON.stringify({ text: 'Rufen Sie {phone} an oder lesen Sie [mehr](page:workshop).', from: 'de', to: ['fr', 'en', 'lb'] });

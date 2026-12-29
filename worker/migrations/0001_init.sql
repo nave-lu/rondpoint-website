@@ -48,3 +48,9 @@ CREATE TABLE IF NOT EXISTS inquiry_rate (
   ts INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS inquiry_rate_hash ON inquiry_rate (ip_hash, ts);
+
+-- Abfragen an die Google Places API je Tag (Kostenbremse, worker/rating.ts)
+CREATE TABLE IF NOT EXISTS daily_usage (
+  day TEXT PRIMARY KEY,
+  n INTEGER NOT NULL
+);

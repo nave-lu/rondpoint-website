@@ -46,6 +46,9 @@ export interface Env {
   SCALEWAY_PROJECT_ID?: string;
   IP_HASH_SALT?: string;
   RATE_LIMIT?: string;
+  /** Google-Bewertung live (worker/rating.ts): Schlüssel als Secret, Orts-ID in wrangler.jsonc */
+  GOOGLE_PLACES_KEY?: string;
+  GOOGLE_PLACE_ID?: string;
 }
 
 /** Ausschnitt der Email-Service-Bindung, den die Formulare nutzen */

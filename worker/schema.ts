@@ -12,4 +12,5 @@ export const SCHEMA: string[] = [
   'CREATE INDEX IF NOT EXISTS inquiries_created_at ON inquiries (created_at)',
   'CREATE TABLE IF NOT EXISTS inquiry_rate ( id INTEGER PRIMARY KEY AUTOINCREMENT, ip_hash TEXT NOT NULL, ts INTEGER NOT NULL )',
   'CREATE INDEX IF NOT EXISTS inquiry_rate_hash ON inquiry_rate (ip_hash, ts)',
+  'CREATE TABLE IF NOT EXISTS daily_usage ( day TEXT PRIMARY KEY, n INTEGER NOT NULL )',
 ];

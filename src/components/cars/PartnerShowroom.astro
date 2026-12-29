@@ -4,6 +4,8 @@
  * Das Skript von audaris lädt erst, wenn man in die Nähe scrollt (Ladezeit, Datenschutz), sofort nur
  * bei einem Direktlink in den Showroom (#/…). audaris zeigt den Showroom in einem Shadow DOM im
  * Element #audaris-widget und nutzt den Hash der Adresse für seine Unterseiten (Fahrzeug-Details).
+ * Kommen keine Autos an, lädt der Showroom bis zu zweimal von selbst neu; danach erscheint ein Hinweis
+ * mit „Erneut versuchen“ (Regeln in src/lib/showroom.ts).
  * Ein- und ausschalten: site.json → audaris.active. Der Showroom ist nur auf Deutsch verfügbar.
  */
 import type { Dict } from '@/i18n';
@@ -21,7 +23,7 @@ const s = t.showroom;
 ---
 {
   src && (
-    <section class="section partner" id="partner" aria-labelledby="partner-h" data-src={src} data-error={s.error}>
+    <section class="section partner" id="partner" aria-labelledby="partner-h" data-src={src}>
       <div class="wrap">
         <header class="partner-head">
           <h2 id="partner-h" class="h-bar reveal">{s.h2}</h2>
@@ -30,6 +32,10 @@ const s = t.showroom;
         </header>
         <div id="audaris-widget" class="partner-widget">
           <p class="partner-status" role="status">{s.loading}</p>
+        </div>
+        <div class="partner-fail" role="alert" hidden>
+          <p>{s.error}</p>
+          <button type="button" class="btn btn-secondary">{s.retry}</button>
         </div>
         <noscript>
           <p class="partner-status">{s.noJs}</p>
@@ -47,47 +53,100 @@ const s = t.showroom;
   .partner-widget { min-height: 70vh; }
   .partner-widget.is-ready { min-height: 0; }
   .partner-status { margin: 0; padding: 32px 0; color: var(--color-asphalt); }
-  .partner-status.is-error { color: var(--color-black); font-weight: 600; }
+  .partner-fail { display: grid; gap: 16px; justify-items: start; padding: 32px 0; }
+  .partner-fail[hidden] { display: none; }
+  .partner-fail p { margin: 0; font-weight: 600; }
 </style>
 
 <script>
+  import { isShowroomUrl, MAX_TRIES, PAUSE_MS, requestFailed, scriptMatters, shouldRetry, showroomReady } from '@/lib/showroom';
+
   const sec = document.querySelector<HTMLElement>('section.partner[data-src]');
-  const host = document.getElementById('audaris-widget');
-  if (sec && host) {
+  const first = document.getElementById('audaris-widget');
+  const failBox = sec?.querySelector<HTMLElement>('.partner-fail');
+  if (sec && first && failBox) {
+    let host = first;
+    const blank = first.cloneNode(true) as HTMLElement; // unbenutztes Element für die Wiederholungen
     let started = false;
-    const fail = () => {
-      if (host.shadowRoot) return;
+    let tries = 0;
+    let brokenAt: number | null = null;
+    let lastActivity = 0;
+    let check = 0;
+    const broken = () => { brokenAt ??= Date.now(); };
+
+    const ready = () => {
+      const r = host.shadowRoot;
+      return !!r && showroomReady({
+        text: r.textContent ?? '',
+        hrefs: [...r.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')!),
+        hash: location.hash,
+        height: host.getBoundingClientRect().height,
+      });
+    };
+    const showFail = () => {
+      failBox.hidden = false;
+      // leeren Rahmen nicht als große weiße Fläche stehen lassen
       host.classList.add('is-ready');
-      host.innerHTML = '';
-      const p = document.createElement('p');
-      p.className = 'partner-status is-error';
-      p.textContent = sec.dataset.error ?? '';
-      host.append(p);
+      if (!host.shadowRoot) host.textContent = '';
+    };
+    const tick = () => {
+      if (ready()) {
+        clearInterval(check);
+        failBox.hidden = true;
+        host.classList.add('is-ready');
+        if (location.hash.startsWith('#/') && Date.now() < touched) {
+          setTimeout(toShowroom, 600);
+          setTimeout(toShowroom, 1800);
+        }
+        return;
+      }
+      // nach dem letzten Versuch nur noch schauen, ob doch etwas ankommt
+      if (!failBox.hidden || !shouldRetry(Date.now(), brokenAt, lastActivity)) return;
+      if (tries >= MAX_TRIES) return showFail();
+      clearInterval(check);
+      setTimeout(attempt, PAUSE_MS[tries - 1]);
+    };
+    const attempt = () => {
+      if (tries > 0) {
+        // neues Element: audaris kann seinen Rahmen nur einmal an dasselbe anhängen
+        const fresh = blank.cloneNode(true) as HTMLElement;
+        host.replaceWith(fresh);
+        host = fresh;
+        document.querySelector('script[data-showroom]')?.remove();
+      }
+      tries++;
+      brokenAt = null;
+      lastActivity = Date.now();
+      const s = document.createElement('script');
+      s.src = sec.dataset.src!;
+      s.async = true;
+      s.dataset.showroom = '';
+      document.body.append(s);
+      clearInterval(check);
+      check = window.setInterval(tick, 400);
     };
     const load = () => {
       if (started) return;
       started = true;
-      const s = document.createElement('script');
-      s.src = sec.dataset.src!;
-      s.async = true;
-      s.onerror = fail;
-      document.body.append(s);
-      // audaris hängt den Showroom als Shadow DOM an; ohne ihn nach 25 s: Hinweis statt leerer Fläche
-      const t0 = Date.now();
-      const check = setInterval(() => {
-        if (host.shadowRoot) {
-          clearInterval(check);
-          host.classList.add('is-ready');
-          if (location.hash.startsWith('#/') && Date.now() < touched) {
-            setTimeout(toShowroom, 600);
-            setTimeout(toShowroom, 1800);
+      // Ausfälle bei audaris erkennen: fehlende Programmteile und gescheiterte Abfragen
+      addEventListener('error', (e) => {
+        if (e.target instanceof HTMLScriptElement && scriptMatters(e.target.src)) broken();
+      }, true);
+      if ('PerformanceObserver' in window) {
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as PerformanceResourceTiming[]) {
+            if (isShowroomUrl(e.name)) lastActivity = Date.now();
+            if (requestFailed(e)) broken();
           }
-        } else if (Date.now() - t0 > 25_000) {
-          clearInterval(check);
-          fail();
-        }
-      }, 500);
+        }).observe({ type: 'resource' });
+      }
+      attempt();
     };
+    failBox.querySelector('button')!.addEventListener('click', () => {
+      failBox.hidden = true;
+      tries = MAX_TRIES - 1; // ein Klick = ein neuer Versuch, danach wieder der Hinweis
+      attempt();
+    });
     // audaris ruft bei jedem Wechsel seiner Ansicht (Liste ↔ Fahrzeug) scrollTo(0, 0) auf, der
     // Showroom steht aber weiter unten. Diesen Sprung abfangen: nach einem Klick im Showroom zu ihm
     // hin scrollen, ohne Bedienung (z. B. beim ersten Laden) gar nicht springen.

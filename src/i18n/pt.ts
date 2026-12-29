@@ -214,6 +214,7 @@ const pt: Dict = {
     jump: 'Ver mais veículos por encomenda',
     loading: 'A carregar a oferta …',
     error: 'Não é possível carregar a oferta neste momento. Ligue-nos: +352 81 05 41.',
+    retry: 'Tentar novamente',
     noJs: 'A oferta do nosso parceiro precisa de JavaScript. Ligue-nos: +352 81 05 41.',
     langNote: 'A oferta do nosso parceiro é apresentada em alemão.',
   },
@@ -349,7 +350,7 @@ const pt: Dict = {
 
   reviews: {
     h2: 'Avaliações no Google',
-    rating: '{rating} em 5 estrelas, {n} avaliações no Google',
+    rating: '{rating} em 5 estrelas, {n} avaliações no Google Maps',
     link: 'Ler todas as avaliações no Google',
     missing: '[FEHLT — 2–3 vom Kunden freigegebene Zitate aus dem Google-Profil, mit Vorname + Initiale und Monat/Jahr]',
     source: 'Avaliação no Google',
@@ -820,6 +821,8 @@ const pt: Dict = {
     showroomH2: 'Oferta de veículos do nosso parceiro (audaris)',
     showroom:
       'Na página «Carros», integramos a oferta de veículos do nosso parceiro através do serviço audaris (audaris GmbH, Traunreuter Straße 16, D-93073 Neutraubling, Alemanha). Só é carregada quando percorre a página até essa parte. A audaris trata então o seu endereço IP e dados técnicos para apresentar a oferta. A oferta guarda os seus filtros na memória do seu navegador, sem cookies. Se enviar um pedido através da oferta, os seus dados são enviados à audaris e a nós. Fundamento jurídico: o nosso interesse legítimo em apresentar-lhe uma oferta mais ampla (artigo 6.º, n.º 1, alínea f), do RGPD) e, nos pedidos, as diligências pré-contratuais (artigo 6.º, n.º 1, alínea b), do RGPD). Política de privacidade da audaris: audaris.de/datenschutz.',
+    googleRating:
+      'Na página inicial mostramos a classificação atual do nosso perfil Google. O nosso servidor pede-a ao Google Maps quando vê essa secção. Nenhum dado seu, nem o seu endereço IP, é enviado à Google. Estes conteúdos do Google Maps estão sujeitos aos termos de utilização (maps.google.com/help/terms_maps) e à política de privacidade da Google (policies.google.com/privacy).',
     linksH2: 'Ligações para outros serviços',
     links:
       'Além da oferta de veículos do nosso parceiro (ver acima), o site não carrega conteúdos externos: tipos de letra, fotos e planta estão alojados com o site. As ligações para Google Maps, WhatsApp, Facebook, Instagram, TikTok, LuxAuto e AutoScout24 só se abrem se clicar nelas. Esses serviços tratam então os seus dados segundo as suas próprias regras. O WhatsApp pertence à Meta Platforms; se nos escrever pelo WhatsApp, a Meta trata o seu número e as suas mensagens.',

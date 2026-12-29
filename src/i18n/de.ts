@@ -214,6 +214,7 @@ const de: Dict = {
     jump: 'Weitere Fahrzeuge auf Bestellung ansehen',
     loading: 'Das Fahrzeugangebot wird geladen …',
     error: 'Das Fahrzeugangebot kann gerade nicht geladen werden. Rufen Sie uns an: +352 81 05 41.',
+    retry: 'Erneut versuchen',
     noJs: 'Für das Fahrzeugangebot unseres Partners wird JavaScript benötigt. Rufen Sie uns an: +352 81 05 41.',
     langNote: 'Das Angebot unseres Partners wird auf Deutsch angezeigt.',
   },
@@ -349,7 +350,7 @@ const de: Dict = {
 
   reviews: {
     h2: 'Google-Bewertungen',
-    rating: '{rating} von 5 Sternen, {n} Bewertungen auf Google',
+    rating: '{rating} von 5 Sternen, {n} Bewertungen auf Google Maps',
     link: 'Alle Bewertungen auf Google lesen',
     missing: '[FEHLT — 2–3 vom Kunden freigegebene Zitate aus dem Google-Profil, mit Vorname + Initiale und Monat/Jahr]',
     source: 'Google-Bewertung',
@@ -824,6 +825,8 @@ const de: Dict = {
     showroomH2: 'Fahrzeugangebot unseres Partners (audaris)',
     showroom:
       'Auf der Seite „Autos“ binden wir das Fahrzeugangebot unseres Partners über den Dienst audaris ein (audaris GmbH, Traunreuter Straße 16, D-93073 Neutraubling, Deutschland). Es wird erst geladen, wenn Sie zu diesem Bereich scrollen. Dabei verarbeitet audaris Ihre IP-Adresse und technische Daten, um das Angebot anzuzeigen. Ihre Filtereinstellungen speichert das Angebot im Speicher Ihres Browsers, ohne Cookies. Wenn Sie über das Angebot eine Anfrage senden, gehen Ihre Angaben an audaris und an uns. Rechtsgrundlage: unser berechtigtes Interesse, Ihnen ein größeres Fahrzeugangebot zu zeigen (Art. 6 Abs. 1 lit. f DSGVO), bei Anfragen vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO). Datenschutzerklärung von audaris: audaris.de/datenschutz.',
+    googleRating:
+      'Auf der Startseite zeigen wir die aktuelle Bewertung unseres Google-Profils. Unser Server fragt sie bei Google Maps ab, wenn Sie diesen Bereich ansehen. Daten über Sie, auch Ihre IP-Adresse, gehen dabei nicht an Google. Für diese Inhalte von Google Maps gelten die Nutzungsbedingungen (maps.google.com/help/terms_maps) und die Datenschutzerklärung von Google (policies.google.com/privacy).',
     linksH2: 'Links zu anderen Diensten',
     links:
       'Abgesehen vom Fahrzeugangebot unseres Partners (siehe oben) lädt die Website keine externen Inhalte: Schriften, Fotos und Plan werden mit der Website gehostet. Links zu Google Maps, WhatsApp, Facebook, Instagram, TikTok, LuxAuto und AutoScout24 öffnen sich nur, wenn Sie darauf klicken. Diese Dienste verarbeiten Ihre Daten dann nach ihren eigenen Regeln. WhatsApp gehört zu Meta Platforms; wenn Sie uns auf WhatsApp schreiben, verarbeitet Meta Ihre Nummer und Ihre Nachrichten.',

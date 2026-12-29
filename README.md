@@ -253,6 +253,16 @@ Der Workflow `.github/workflows/stock-sync.yml` baut die Website bei jedem Push 
 - Solange `presentation: true` gilt, tragen alle Seiten `noindex`, und `robots.txt` sperrt Suchmaschinen. Damit taucht die Demo mit den Stockfotos nicht bei Google auf.
 - Lokal den Build unter einem Unterpfad testen: `SITE_URL=https://example.github.io BASE_PATH=/rondpoint-website npm run build`.
 
+## Google-Bewertung auf der Startseite
+
+Sterne und Anzahl stehen in `src/content/site.json` → `googleRating` (`value`, `count`). Mit `live: true` fragt die Startseite sie zusätzlich bei jedem Besuch live bei Google ab: `/api/google-rating` → `worker/rating.ts` → Places API.
+
+- **Warum live und nicht einmal am Tag:** Google verbietet, Bewertungen zu speichern (Maps-Nutzungsbedingungen 3.2.3). Erlaubt ist die direkte Anzeige der eigenen Geschäftsdaten.
+- **Einschalten:** In der Google Cloud Console ein Projekt mit Rechnungskonto anlegen, „Places API (New)“ aktivieren und einen Schlüssel erstellen, der nur für diese API gilt. Den Schlüssel beim Worker `rondpoint-website` als Secret `GOOGLE_PLACES_KEY` eintragen, dann `live` auf `true` setzen. Die Datenschutzseite ergänzt den Hinweis dazu von selbst.
+- **Kosten:** Der Worker fragt höchstens 30-mal am Tag ab. Das bleibt unter den 1000 kostenlosen Abfragen im Monat (Stand 12/2026).
+- **Ersatz:** Ohne Schlüssel, über der Grenze oder bei einem Fehler zeigt die Seite `value` und `count` aus `site.json`. Diese Zahlen ab und zu nachführen.
+- **Texte der Bewertungen** (`site.json` → `reviews`) sind ausgewählt und ändern sich nicht von selbst.
+
 ## Älteres Admin-Dashboard (`/admin/`, gesperrt)
 
 Abgelöst durch den Admin-Bereich auf der Seite (nächster Abschnitt). **Derzeit gesperrt:** `src/content/site.json` → `admin.enabled: false`. Dann zeigt `/admin/` nur eine „Am Opbau“-Seite, und `/admin/data.json` enthält keine Daten. Zum Freischalten auf `true` setzen. Der Link „Login“ im Footer öffnet inzwischen den Admin-Bereich direkt auf der Seite (siehe unten), das Dashboard bleibt unter `/admin/` erreichbar.

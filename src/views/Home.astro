@@ -14,7 +14,7 @@ import Icon from '@/components/Icon.astro';
 import Faq, { type FaqKey } from '@/components/Faq.astro';
 import AccessSection from '@/components/AccessSection.astro';
 import { fmt, hasContent, isUnconfirmed, plural, rich, stripOpenPoints, hasOpenPoint, useT } from '@/i18n';
-import { HTML_LANG, path, type Lang, type PageKey } from '@/i18n/config';
+import { HTML_LANG, intlLocale, path, type Lang, type PageKey } from '@/i18n/config';
 import { activeCars } from '@/lib/stock';
 import { num } from '@/lib/format';
 import { faqPage } from '@/lib/jsonld';
@@ -63,8 +63,9 @@ const reviews = (site.reviews as Review[])
     return pick && { name: r.name, stars: r.stars ?? 5, text: pick[0], textLang: pick[1], note: pick[2], initial: r.name.trim().charAt(0).toUpperCase() };
   })
   .filter((r) => r !== null);
-// Bewertung im Google-Profil (von Hand nachgeführt, site.json → googleRating)
-const rating = (site as { googleRating?: { value: number; count: number } }).googleRating;
+// Bewertung im Google-Profil: Stand aus site.json → googleRating; mit live=true ersetzt ihn das Skript unten
+// durch die aktuelle Zahl von Google (worker/rating.ts)
+const rating = (site as { googleRating?: { value: number; count: number; live?: boolean } }).googleRating;
 const ratingNum = rating ? num(lang, rating.value, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '';
 const hero = photo('hero-workshop');
 const aboutPhoto = photo('about');
@@ -245,10 +246,10 @@ const visibleFaq = !showOpenPoints ? faqKeys.filter((k) => !isUnconfirmed(t.faq.
             <h2 id="reviews-h" class="h-bar reveal">{t.reviews.h2}</h2>
             {rating && (
               <div class="rv-score reveal-soft">
-                <p class="rating">
+                <p class="rating" data-live={rating.live ? intlLocale(lang) : undefined} data-tpl={rating.live ? t.reviews.rating : undefined}>
                   <span class="rating-n" aria-hidden="true">{ratingNum}</span>
                   <span class="stars" aria-hidden="true" style={`--fill: ${(rating.value / 5) * 100}%`}><span>★★★★★</span></span>
-                  <span class="rating-t">{fmt(t.reviews.rating, { rating: ratingNum, n: rating.count })}</span>
+                  <span class="rating-t" translate="no">{fmt(t.reviews.rating, { rating: ratingNum, n: rating.count })}</span>
                 </p>
               </div>
             )}
@@ -594,6 +595,27 @@ const visibleFaq = !showOpenPoints ? faqKeys.filter((k) => !isUnconfirmed(t.faq.
 </style>
 
 <script>
+  // Google-Bewertung live nachladen, sobald der Bereich in die Nähe kommt; ohne Antwort bleibt der Stand im HTML
+  const live = document.querySelector<HTMLElement>('.rating[data-live]');
+  if (live && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      try {
+        const r = await fetch('/api/google-rating');
+        if (r.status !== 200) return;
+        const { value, count } = (await r.json()) as { value: number; count: number };
+        const n = new Intl.NumberFormat([live.dataset.live!, 'de-LU'], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
+        live.querySelector('.rating-n')!.textContent = n;
+        live.querySelector<HTMLElement>('.stars')!.style.setProperty('--fill', `${(value / 5) * 100}%`);
+        live.querySelector('.rating-t')!.textContent = live.dataset.tpl!.replace('{rating}', n).replace('{n}', String(count));
+      } catch {
+        /* offline: Stand im HTML bleibt */
+      }
+    }, { rootMargin: '300px 0px' });
+    io.observe(live);
+  }
+
   // Lange Bewertungen kürzen, mit „Weiterlesen“ (ohne JavaScript: voller Text)
   const sec = document.querySelector<HTMLElement>('section.reviews');
   for (const q of document.querySelectorAll<HTMLElement>('[data-quotes] .quote')) {

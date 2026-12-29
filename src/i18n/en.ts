@@ -214,6 +214,7 @@ const en: Dict = {
     jump: 'See more cars to order',
     loading: 'Loading the offer …',
     error: 'The offer cannot be loaded right now. Call us on +352 81 05 41.',
+    retry: 'Try again',
     noJs: 'Our partner’s offer needs JavaScript. Call us on +352 81 05 41.',
     langNote: 'Our partner’s offer is shown in German.',
   },
@@ -349,7 +350,7 @@ const en: Dict = {
 
   reviews: {
     h2: 'Google reviews',
-    rating: '{rating} out of 5 stars, {n} reviews on Google',
+    rating: '{rating} out of 5 stars, {n} reviews on Google Maps',
     link: 'Read all the reviews on Google',
     missing: '[FEHLT — 2–3 vom Kunden freigegebene Zitate aus dem Google-Profil, mit Vorname + Initiale und Monat/Jahr]',
     source: 'Google review',
@@ -820,6 +821,8 @@ const en: Dict = {
     showroomH2: 'Our partner’s vehicle offer (audaris)',
     showroom:
       'On the “Cars” page we include our partner’s vehicle offer through the audaris service (audaris GmbH, Traunreuter Straße 16, D-93073 Neutraubling, Germany). It only loads when you scroll to that part of the page. audaris then processes your IP address and technical data to show the offer. The offer stores your filter settings in your browser’s storage, without cookies. If you send an enquiry through the offer, your details go to audaris and to us. Legal basis: our legitimate interest in showing you a wider choice of cars (Art. 6(1)(f) GDPR) and, for enquiries, steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR). audaris privacy policy: audaris.de/datenschutz.',
+    googleRating:
+      'On the home page we show the current rating of our Google profile. Our server requests it from Google Maps when you view that section. No data about you, not even your IP address, is sent to Google. This Google Maps content is subject to Google’s terms of service (maps.google.com/help/terms_maps) and privacy policy (policies.google.com/privacy).',
     linksH2: 'Links to other services',
     links:
       'Apart from our partner’s vehicle offer (see above), the website does not load any external content: fonts, photos and the map are hosted with the website. Links to Google Maps, WhatsApp, Facebook, Instagram, TikTok, LuxAuto and AutoScout24 only open if you click them. These services then process your data according to their own rules. WhatsApp belongs to Meta Platforms; if you write to us on WhatsApp, Meta processes your number and your messages.',
