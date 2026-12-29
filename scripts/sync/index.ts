@@ -67,6 +67,21 @@ export function defaultAdapters(env: Record<string, string | undefined> = proces
   return [movingCarAdapter(mc)];
 }
 
+/**
+ * Soll dieser Lauf ins Repository (Commit → neuer Build)? Der Abgleich läuft stündlich; ohne diese Prüfung
+ * gäbe es jede Stunde einen Commit, bei einer Störung auch jede Stunde eine Meldung.
+ * Ja, wenn sich der Bestand, der Zustand oder die Warnungen geändert haben, und beim ersten Lauf des Tages.
+ */
+export function worthSaving(previous: SyncStatus, next: SyncStatus, stockChanged: boolean): boolean {
+  const day = (iso: string | null) => (iso ? todayInLuxembourg(new Date(iso)) : '');
+  return (
+    stockChanged ||
+    previous.status !== next.status ||
+    day(previous.lastRun) !== day(next.lastRun) ||
+    JSON.stringify(previous.warnings) !== JSON.stringify(next.warnings)
+  );
+}
+
 export interface SyncInput {
   client: HttpClient;
   previous: StockFile;
@@ -184,12 +199,13 @@ async function main(): Promise<number> {
   };
 
   const client = new PoliteClient({ log });
+  const previousStatus = syncStatusSchema.parse(
+    readJson(STATUS, { lastSuccess: null, lastRun: null, status: 'never', source: null, count: 0, warnings: [] }),
+  );
   const out = await runSync({
     client,
     previous: stockFileSchema.parse(readJson(STOCK, { vehicles: [] })),
-    previousStatus: syncStatusSchema.parse(
-      readJson(STATUS, { lastSuccess: null, lastRun: null, status: 'never', source: null, count: 0, warnings: [] }),
-    ),
+    previousStatus,
     overrides: overridesSchema.parse(readJson(OVERRIDES, {})),
     now: new Date(),
     log,
@@ -202,6 +218,8 @@ async function main(): Promise<number> {
       ? out.report
       : `${out.report}\n<details><summary>Log</summary>\n\n\`\`\`\n${logLines.join('\n')}\n\`\`\`\n</details>\n`;
   if (out.code !== 0 && !dryRun) writeFileSync(REPORT, report);
+  // für den Workflow: „save=false“ → nichts committen, keine Meldung
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `save=${worthSaving(previousStatus, out.status, out.stockChanged)}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
   console.log('\n' + report);
   log(

@@ -3,7 +3,7 @@
 Die Website der Garage Um Rond Point am Kreisel in Erpeldange-sur-Sûre, in fünf Sprachen (FR Standard, LB, DE, EN, PT). Sie hat drei Besonderheiten:
 
 - **„Quelle remorque ?"**: ein Anhänger-Finder mit Führerschein-Check und maßstäblichen Ladeflächen-Zeichnungen
-- **Fahrzeugbestand**: kommt jeden Morgen automatisch aus MovingCar (Bestandsverwaltung der Garage, offizielle API)
+- **Fahrzeugbestand**: kommt tagsüber jede Stunde automatisch aus MovingCar (Bestandsverwaltung der Garage, offizielle API)
 - **Formulare**: gehen an eine Supabase Edge Function in der EU
 
 Offene Punkte stehen in [`OFFENE-PUNKTE.md`](OFFENE-PUNKTE.md), die Texte zur Prüfung durch Muttersprachler in [`I18N-REVIEW.md`](I18N-REVIEW.md).
@@ -96,10 +96,10 @@ tests/                           Vitest + Fixtures
 
 Quelle ist die **MovingCar-API**, die Bestandsverwaltung der Garage (Dokumentation: https://api.movingcar.lu/fr/webservices). MovingCar verteilt die Inserate auch an LuxAuto und AutoScout24. Die Website liest sie direkt an der Quelle, nicht mehr bei den Portalen.
 
-`.github/workflows/stock-sync.yml` läuft jeden Morgen um 04:17 UTC (06:17 Uhr Luxemburger Sommerzeit, 05:17 Uhr Winterzeit). Dabei geschieht Folgendes:
+`.github/workflows/stock-sync.yml` läuft tagsüber jede Stunde. Den Takt gibt der Cloudflare Worker (`worker/stock.ts`, Cron `8 4-20 * * *` UTC in `wrangler.jsonc`): Er löst auf GitHub `repository_dispatch` „stock-sync“ aus, mit dem Token des Admin-Bereichs (`GITHUB_TOKEN`, „Contents: Read and write“). Der Zeitplan von GitHub selbst (viermal am Tag) ist nur die Reserve, er startet oft viele Stunden zu spät. Dabei geschieht Folgendes:
 1. Er lädt die Liste der Inserate (Autos und Nutzfahrzeuge, „en ligne“ und „réservé“).
 2. Er lädt die Details jedes Inserats auf Französisch, Deutsch und Englisch. Die beiden letzten werden nur für die Ausstattung gebraucht.
-3. Er prüft die Daten und schreibt `src/data/stock.json` (nur bei Änderung) und **immer** `sync-status.json`.
+3. Er prüft die Daten und schreibt `src/data/stock.json` und `sync-status.json`. Gespeichert (Commit) wird nur, wenn sich etwas geändert hat, und beim ersten Lauf des Tages (`worthSaving`).
 4. Er baut die Seite und veröffentlicht sie.
 
 - **Zugang:**
@@ -246,7 +246,7 @@ Archivo stammt aus dem offiziellen Repository (github.com/Omnibus-Type/Archivo),
 
 ## Veröffentlichung auf GitHub Pages
 
-Der Workflow `.github/workflows/stock-sync.yml` baut die Website bei jedem Push auf `main` und jeden Morgen nach dem Bestand-Abgleich, dann veröffentlicht er sie auf GitHub Pages.
+Der Workflow `.github/workflows/stock-sync.yml` baut die Website bei jedem Push auf `main` und nach dem Bestand-Abgleich, dann veröffentlicht er sie auf GitHub Pages.
 
 - Ohne eigene Domain liegt die Website unter `https://<konto>.github.io/<repo>/`. Der Workflow übergibt dafür `SITE_URL` und `BASE_PATH` an den Build. Alle Links laufen über `pathFor()` bzw. `withBase()` aus `src/i18n/config.ts`.
 - Mit eigener Domain (Settings → Pages → Custom domain, z. B. `www.rondpoint.lu`) ist der Basis-Pfad leer. Der Workflow stellt das automatisch um.

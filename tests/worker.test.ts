@@ -198,6 +198,29 @@ describe('Worker: Formulare', () => {
     expect(String(f.mock.calls[0][0])).toContain('api.brevo.com');
     expect((f.mock.calls[0][1]!.headers as Record<string, string>)['api-key']).toBe('k');
   });
+  it('Cron: stündlich nur den Bestand-Abgleich anstoßen, nachts nur aufräumen; Fehler von GitHub nur ins Log', async () => {
+    const crons = [...readFileSync('wrangler.jsonc', 'utf8').match(/"crons": \[([^\]]+)\]/)![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    const { CLEANUP_CRON } = await import('../worker/stock.ts');
+    expect(crons).toContain(CLEANUP_CRON);
+    expect(crons).toHaveLength(2);
+    const f = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const fire = async (cron: string) => {
+      const jobs: Promise<unknown>[] = [];
+      await worker.scheduled({ cron }, env, { waitUntil: (p) => void jobs.push(p) });
+      await Promise.all(jobs);
+    };
+    await fire(CLEANUP_CRON);
+    expect(f).not.toHaveBeenCalled();
+    await fire(crons.find((c) => c !== CLEANUP_CRON)!);
+    expect(f).toHaveBeenCalledOnce();
+    expect(String(f.mock.calls[0][0])).toMatch(new RegExp(`/repos/${env.GITHUB_REPO}/dispatches$`));
+    expect(JSON.parse(f.mock.calls[0][1]!.body as string)).toEqual({ event_type: 'stock-sync' });
+    expect((f.mock.calls[0][1]!.headers as Record<string, string>).Authorization).toBe(`Bearer ${env.GITHUB_TOKEN}`);
+    f.mockResolvedValue(new Response('{"message":"Not Found"}', { status: 404 }));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await fire('8 4-20 * * *');
+    expect(String(log.mock.calls[0][0])).toContain('HTTP 404');
+  });
   it('ungültig → 422 mit Feldern; Honeypot → „ok“, aber nichts gespeichert; Rate-Limit → 429', async () => {
     const bad = await send(form({ phone: '12' }));
     expect(bad.status).toBe(422);

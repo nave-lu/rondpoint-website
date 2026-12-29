@@ -28,8 +28,10 @@
   ],
   // Übersetzung im Admin-Bereich (Workers AI, im Free-Plan enthalten)
   "ai": { "binding": "AI" },
-  // täglich aufräumen: Anfragen nach 90 Tagen, IP-Hashes und Fehlversuche nach 24 Stunden
-  "triggers": { "crons": ["30 3 * * *"] },
+  // 1. täglich aufräumen: Anfragen nach 90 Tagen, IP-Hashes und Fehlversuche nach 24 Stunden
+  //    (steht auch in worker/stock.ts → CLEANUP_CRON)
+  // 2. stündlich von 4 bis 20 Uhr UTC (Luxemburg 5–21 Uhr, im Sommer 6–22 Uhr): Bestand abgleichen
+  "triggers": { "crons": ["30 3 * * *", "8 4-20 * * *"] },
   "vars": {
     "GITHUB_REPO": "nave-lu/rondpoint-website",
     "GITHUB_BRANCH": "main",

@@ -40,7 +40,7 @@ const en: Dict = {
     updatedYesterday: 'List updated yesterday at {time}.',
     updatedOn: 'List updated on {date} at {time}.',
     never: 'Our list of cars is coming soon.',
-    everyMorning: 'Car list updated every morning.',
+    everyMorning: 'Car list updated several times a day.',
   },
 
   hero: {
@@ -388,7 +388,7 @@ const en: Dict = {
       },
       dispo: {
         q: 'Are the cars on the list still available?',
-        a: 'We update the list every morning. A car sold during the day may still appear until the next day. Call us or message us on WhatsApp before you come.',
+        a: 'We update the list several times a day. A car that has just been sold may still appear for a short time. Call us or message us on WhatsApp before you come.',
       },
       marques: {
         q: 'Do you repair all makes?',
@@ -710,7 +710,7 @@ const en: Dict = {
     cars: {
       title: 'New and used cars in Erpeldange | Garage Um Rond Point',
       description:
-        'All the cars in stock at Garage Um Rond Point in Erpeldange, with prices, mileage and photos. The list is updated every morning. Test drive by appointment.',
+        'All the cars in stock at Garage Um Rond Point in Erpeldange, with prices, mileage and photos. The list is updated every day. Test drive by appointment.',
     },
     car: {
       suffixLong: ' | Garage Um Rond Point',
@@ -833,7 +833,7 @@ const en: Dict = {
     label: 'Our services at a glance',
     sub: {
       rental: 'Trailers and vans',
-      cars: 'Stock updated every morning',
+      cars: 'Stock updated every day',
       workshop: 'Mechanics and bodywork',
       trailers: 'Saris, Humbaur, WM Meyer, Tohaco',
       garden: 'Honda and Stihl',
@@ -1149,7 +1149,7 @@ const en: Dict = {
         s1: {
           h: 'Buying a car at Garage Um Rond Point',
           p: [
-            'All the cars on this page are in stock with us in Erpeldange. The list is updated every morning from our listings: you can see the price, mileage, year and photos of each car.',
+            'All the cars on this page are in stock with us in Erpeldange. The list is updated several times a day from our listings: you can see the price, mileage, year and photos of each car.',
           ],
           items: [
             'Choose a car from the list and open its details page.',
@@ -1160,7 +1160,7 @@ const en: Dict = {
         s2: {
           h: 'New and used cars near Ettelbruck and Diekirch',
           p: [
-            'Our stock includes new and used cars. It changes often: each day, the list shows what was in stock that morning. Our listings are also published on LuxAuto and AutoScout24.',
+            'Our stock includes new and used cars. It changes often: the list shows what is in stock today. Our listings are also published on LuxAuto and AutoScout24.',
           ],
         },
         s3: {

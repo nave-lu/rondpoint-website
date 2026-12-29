@@ -1,17 +1,21 @@
-# Bestand-Abgleich jeden Morgen (T2.2). Seit dem Go-Live (24.10.2026) baut Cloudflare (Workers Builds)
+# Bestand-Abgleich, tagsüber jede Stunde (T2.2). Seit dem Go-Live (24.10.2026) baut Cloudflare (Workers Builds)
 # bei jedem Commit selbst; dieser Workflow gleicht dann nur ab und committet. Build und Deploy hier
 # nur mit der Variable HOSTING (github-pages oder cloudflare), siehe unten.
 #
-# 04:17 UTC = 06:17 Luxemburger Sommerzeit, 05:17 Winterzeit. Die krumme Minute umgeht
-# die Staus zur vollen Stunde; GitHub kann den Start verzögern, das ist in Ordnung.
+# Den Takt gibt der Cloudflare Worker vor (worker/stock.ts, Cron in wrangler.jsonc): Er löst
+# repository_dispatch „stock-sync“ aus, 4–20 Uhr UTC jede Stunde. Der Zeitplan hier ist nur die Reserve,
+# falls der Worker GitHub nicht erreicht: GitHub startet geplante Läufe oft viele Stunden zu spät.
 #
-# Der tägliche Commit von sync-status.json ist Absicht: GitHub schaltet geplante Workflows
-# in öffentlichen Repositories nach 60 Tagen ohne Aktivität ab.
+# Commit nur, wenn sich etwas geändert hat, und beim ersten Lauf des Tages (scripts/sync/index.ts →
+# worthSaving). Der tägliche Commit ist Absicht: GitHub schaltet geplante Workflows in öffentlichen
+# Repositories nach 60 Tagen ohne Aktivität ab.
 name: Bestand-Sync und Deploy
 
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 4,8,12,16 * * *'
+  repository_dispatch:
+    types: [stock-sync]
   workflow_dispatch:
   push:
     branches: [main]
@@ -71,7 +75,7 @@ jobs:
         run: npm test
 
       - name: Bestand und Status committen
-        if: github.event_name != 'push' && always()
+        if: github.event_name != 'push' && always() && steps.sync.outputs.save != 'false'
         run: |
           git config user.name "rondpoint-stock-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -86,7 +90,7 @@ jobs:
           fi
 
       - name: Issue „Bestand-Sync fehlgeschlagen" anlegen oder aktualisieren
-        if: steps.sync.outcome == 'failure'
+        if: steps.sync.outcome == 'failure' && steps.sync.outputs.save != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -158,7 +162,7 @@ jobs:
           rm -f "$RUNNER_TEMP/cf-secrets.json"
 
       - name: Abbruch melden
-        if: steps.sync.outcome == 'failure'
+        if: steps.sync.outcome == 'failure' && steps.sync.outputs.save != 'false'
         run: |
           echo "::error::Bestand-Sync fehlgeschlagen. stock.json bleibt unverändert, die Website zeigt den letzten guten Stand."
           exit 1

@@ -10,6 +10,7 @@
  *   POST /api/inquiry   Formulare (worker/inquiry.ts)
  *
  * Täglich (Cron): alte Anfragen (90 Tage), IP-Hashes und Fehlversuche (24 h) löschen.
+ * Stündlich tagsüber (Cron): Bestand-Abgleich auf GitHub anstoßen (stock.ts).
  *
  * Schutz:
  *  - Konten nur in der Tabelle admins; es gibt keine Registrierung.
@@ -23,6 +24,7 @@ import { HttpError, makeGit } from '../supabase/functions/publish/publish.ts';
 import { clearCookie, COOKIE, getCookie, makeSession, passKey, readSession, sessionCookie, sha256Hex, verifyPassword } from './auth';
 import { handleInquiry, keepMailKeyAlive } from './inquiry';
 import { SCHEMA } from './schema';
+import { CLEANUP_CRON, triggerStockSync } from './stock';
 import { translate } from './translate';
 import type { Ctx, Env } from './types';
 
@@ -162,7 +164,11 @@ export default {
     out.headers.set('x-content-type-options', 'nosniff');
     return out;
   },
-  async scheduled(_event: unknown, env: Env, ctx: Ctx): Promise<void> {
+  async scheduled(event: { cron?: string }, env: Env, ctx: Ctx): Promise<void> {
+    if (event.cron !== CLEANUP_CRON) {
+      ctx.waitUntil(triggerStockSync(env));
+      return;
+    }
     ctx.waitUntil(Promise.all([ensureSchema(env).then(() => cleanup(env)), keepMailKeyAlive(env)]));
   },
 };

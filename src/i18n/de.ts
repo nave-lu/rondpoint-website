@@ -40,7 +40,7 @@ const de: Dict = {
     updatedYesterday: 'Liste gestern um {time} aktualisiert.',
     updatedOn: 'Liste am {date} um {time} aktualisiert.',
     never: 'Die Liste unserer Autos folgt bald.',
-    everyMorning: 'Autoliste jeden Morgen aktualisiert.',
+    everyMorning: 'Autoliste mehrmals täglich aktualisiert.',
   },
 
   hero: {
@@ -388,7 +388,7 @@ const de: Dict = {
       },
       dispo: {
         q: 'Sind die Autos in der Liste noch verfügbar?',
-        a: 'Wir aktualisieren die Liste jeden Morgen. Ein Auto, das im Laufe des Tages verkauft wird, kann bis zum nächsten Tag noch in der Liste stehen. Rufen Sie uns an oder schreiben Sie uns auf WhatsApp, bevor Sie vorbeikommen.',
+        a: 'Wir aktualisieren die Liste mehrmals täglich. Ein gerade verkauftes Auto kann noch kurz in der Liste stehen. Rufen Sie uns an oder schreiben Sie uns auf WhatsApp, bevor Sie vorbeikommen.',
       },
       marques: {
         q: 'Reparieren Sie alle Marken?',
@@ -712,7 +712,7 @@ const de: Dict = {
     cars: {
       title: 'Gebrauchtwagen und Neuwagen bei Ettelbruck | Um Rond Point',
       description:
-        'Alle Autos im Bestand der Garage Um Rond Point in Erpeldange: Preis, Kilometerstand und Fotos. Liste jeden Morgen aktualisiert. Probefahrt nach Vereinbarung.',
+        'Alle Autos im Bestand der Garage Um Rond Point in Erpeldange: Preis, Kilometerstand und Fotos. Liste täglich aktualisiert. Probefahrt nach Vereinbarung.',
     },
     car: {
       suffixLong: ' | Garage Um Rond Point',
@@ -837,7 +837,7 @@ const de: Dict = {
     label: 'Unsere Leistungen auf einen Blick',
     sub: {
       rental: 'Anhänger und Transporter',
-      cars: 'Bestand jeden Morgen aktuell',
+      cars: 'Bestand täglich aktuell',
       workshop: 'Mechanik und Karosserie',
       trailers: 'Saris, Humbaur, WM Meyer, Tohaco',
       garden: 'Honda und Stihl',
@@ -1153,7 +1153,7 @@ const de: Dict = {
         s1: {
           h: 'Ein Auto kaufen bei der Garage Um Rond Point',
           p: [
-            'Alle Autos auf dieser Seite stehen bei uns in Erpeldange im Bestand. Die Liste wird jeden Morgen anhand unserer Anzeigen aktualisiert: Sie sehen Preis, Kilometerstand, Jahr und Fotos jedes Autos.',
+            'Alle Autos auf dieser Seite stehen bei uns in Erpeldange im Bestand. Die Liste wird mehrmals täglich anhand unserer Anzeigen aktualisiert: Sie sehen Preis, Kilometerstand, Jahr und Fotos jedes Autos.',
           ],
           items: [
             'Wählen Sie ein Auto in der Liste und öffnen Sie die Detailseite.',
@@ -1164,7 +1164,7 @@ const de: Dict = {
         s2: {
           h: 'Neu- und Gebrauchtwagen bei Ettelbruck und Diekirch',
           p: [
-            'Unser Bestand umfasst Neuwagen und Gebrauchtwagen. Er ändert sich oft: Die Liste zeigt Ihnen jeden Tag den Stand vom Morgen. Unsere Anzeigen erscheinen auch auf LuxAuto und AutoScout24.',
+            'Unser Bestand umfasst Neuwagen und Gebrauchtwagen. Er ändert sich oft: Die Liste zeigt Ihnen den Stand des Tages. Unsere Anzeigen erscheinen auch auf LuxAuto und AutoScout24.',
           ],
         },
         s3: {

@@ -40,7 +40,7 @@ const lb: Dict = {
     updatedYesterday: 'Lëscht gëschter ëm {time} aktualiséiert.',
     updatedOn: 'Lëscht aktualiséiert: {date} ëm {time}.',
     never: 'D’Lëscht mat eisen Autoen ass geschwënn do.',
-    everyMorning: 'D’Lëscht vun den Autoe gëtt all Moien aktualiséiert.',
+    everyMorning: 'D’Lëscht vun den Autoe gëtt e puermol am Dag aktualiséiert.',
   },
 
   hero: {
@@ -388,7 +388,7 @@ const lb: Dict = {
       },
       dispo: {
         q: 'Sinn d’Autoen op der Lëscht nach disponibel?',
-        a: 'Mir aktualiséieren d’Lëscht all Moien. En Auto, deen am Laf vum Dag verkaaft gëtt, kann nach bis den Dag drop op der Lëscht stoen. Rufft eis un oder schreift eis op WhatsApp, ier Dir laanschtkommt.',
+        a: 'Mir aktualiséieren d’Lëscht e puermol am Dag. En Auto, dee grad verkaaft gouf, kann nach kuerz op der Lëscht stoen. Rufft eis un oder schreift eis op WhatsApp, ier Dir laanschtkommt.',
       },
       marques: {
         q: 'Reparéiert Dir all Marken?',
@@ -712,7 +712,7 @@ const lb: Dict = {
     cars: {
       title: 'Nei Autoen an Occasiounen zu Erpeldange | Um Rond Point',
       description:
-        'All d’Autoen am Stock vun der Garage Um Rond Point zu Erpeldange, mat Präis, Kilometerstand a Fotoen. Lëscht all Moien aktualiséiert. Probefaart op Rendez-vous.',
+        'All d’Autoen am Stock vun der Garage Um Rond Point zu Erpeldange, mat Präis, Kilometerstand a Fotoen. Lëscht all Dag aktualiséiert. Probefaart op Rendez-vous.',
     },
     car: {
       suffixLong: ' | Garage Um Rond Point',
@@ -837,7 +837,7 @@ const lb: Dict = {
     label: 'Eis Servicer op ee Bléck',
     sub: {
       rental: 'Unhänger a Camionnetten',
-      cars: 'All Moien aktualiséiert',
+      cars: 'All Dag aktualiséiert',
       workshop: 'Mechanik a Karosserie',
       trailers: 'Saris, Humbaur, WM Meyer, Tohaco',
       garden: 'Honda a Stihl',
@@ -1153,7 +1153,7 @@ const lb: Dict = {
         s1: {
           h: 'En Auto kafen an der Garage Um Rond Point',
           p: [
-            'All d’Autoen op dëser Säit si bei eis zu Ierpeldeng am Stock. D’Lëscht gëtt all Moien op Basis vun eisen Annoncen aktualiséiert: Dir gesitt de Präis, de Kilometerstand, d’Joer an d’Fotoe vun all Auto.',
+            'All d’Autoen op dëser Säit si bei eis zu Ierpeldeng am Stock. D’Lëscht gëtt e puermol am Dag op Basis vun eisen Annoncen aktualiséiert: Dir gesitt de Präis, de Kilometerstand, d’Joer an d’Fotoe vun all Auto.',
           ],
           items: [
             'Wielt en Auto aus der Lëscht a maacht seng Detailsäit op.',
@@ -1164,7 +1164,7 @@ const lb: Dict = {
         s2: {
           h: 'Nei Autoen an Occasiounen no bei Ettelbréck an Dikrech',
           p: [
-            'Am Stock sinn nei Autoen an Occasiounen. De Stock ännert sech dacks: D’Lëscht weist Iech all Dag de Stand vum Moien. Dir fannt eis Annoncen och op LuxAuto an AutoScout24.',
+            'Am Stock sinn nei Autoen an Occasiounen. De Stock ännert sech dacks: D’Lëscht weist Iech de Stand vum Dag. Dir fannt eis Annoncen och op LuxAuto an AutoScout24.',
           ],
         },
         s3: {

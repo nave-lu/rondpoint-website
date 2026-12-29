@@ -3,7 +3,7 @@
  * normaler Lauf, verschwundenes Auto, abgelehnte Anmeldung → Abbruch, Einbruch der Anzahl → Abbruch.
  */
 import { describe, expect, it } from 'vitest';
-import { runSync } from '../scripts/sync/index.ts';
+import { runSync, worthSaving } from '../scripts/sync/index.ts';
 import { movingCarAdapter, MovingCarError, type JsonFetcher } from '../scripts/sync/sources/movingcar.ts';
 import type { HttpClient } from '../scripts/sync/http.ts';
 import type { StockFile, SyncStatus } from '../src/lib/stock-schema.ts';
@@ -73,5 +73,25 @@ describe('Abgleich-Lauf mit MovingCar', () => {
     const out = await run(api(['141306']), previous, big.status, '2026-10-14');
     expect(out.code).toBe(1);
     expect(out.status.error).toMatch(/fällt von 8 auf 1/);
+  });
+});
+
+describe('stündlicher Abgleich: wann wird gespeichert?', () => {
+  const ok: SyncStatus = { lastSuccess: '2026-12-29T04:08:00Z', lastRun: '2026-12-29T04:08:00Z', status: 'ok', source: 'movingcar', count: 17, warnings: ['a'], error: null };
+  const later = { ...ok, lastSuccess: '2026-12-29T09:08:00Z', lastRun: '2026-12-29T09:08:00Z' };
+  it('nichts Neues am selben Tag → kein Commit', () => expect(worthSaving(ok, later, false)).toBe(false));
+  it('Bestand geändert, neue Warnung oder erster Lauf des Tages → Commit', () => {
+    expect(worthSaving(ok, later, true)).toBe(true);
+    expect(worthSaving(ok, { ...later, warnings: ['b'] }, false)).toBe(true);
+    expect(worthSaving(ok, { ...later, lastRun: '2026-12-30T04:08:00Z' }, false)).toBe(true);
+    // 23:30 UTC ist in Luxemburg schon der nächste Tag
+    expect(worthSaving(ok, { ...later, lastRun: '2026-12-29T23:30:00Z' }, false)).toBe(true);
+    expect(worthSaving(neverStatus, ok, false)).toBe(true);
+  });
+  it('Störung: einmal melden, nicht jede Stunde; danach auch das Ende der Störung', () => {
+    const error: SyncStatus = { ...ok, lastRun: '2026-12-29T09:08:00Z', status: 'error', error: 'x' };
+    expect(worthSaving(ok, error, false)).toBe(true);
+    expect(worthSaving(error, { ...error, lastRun: '2026-12-29T10:08:00Z' }, false)).toBe(false);
+    expect(worthSaving(error, { ...later, lastRun: '2026-12-29T11:08:00Z' }, false)).toBe(true);
   });
 });
